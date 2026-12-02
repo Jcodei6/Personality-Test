@@ -13,7 +13,7 @@ Your 16-type mind, your closest zodiac match, and a rank from **A** to **SSS**.
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](#)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
-[![Single file](https://img.shields.io/badge/single_file-no_build-141413?style=flat-square)](#)
+[![No build step](https://img.shields.io/badge/no_build_step-141413?style=flat-square)](#)
 [![Print ready](https://img.shields.io/badge/print-A4_%2F_Letter-B83A2D?style=flat-square)](#)
 
 <p align="center">
@@ -141,11 +141,11 @@ python -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-> **Internet on first load:** the page pulls Tailwind CSS and Google Fonts from CDNs. Everything else — questions, scoring, zodiac data, profiles, and report rendering — is inside `index.html`.
+> **Internet on first load:** the page pulls Tailwind CSS and Google Fonts from CDNs. Everything else — questions, scoring, zodiac data, profiles, and report rendering — lives in the local `script.js` file.
 
 ## 📱 Responsive
 
-The same file adapts from a 500 px phone viewport up to a wide desktop sheet. The report stacks its columns on small screens and keeps the full editorial grid on larger ones.
+The same layout adapts from a 500 px phone viewport up to a wide desktop sheet. The report stacks its columns on small screens and keeps the full editorial grid on larger ones.
 
 <p align="center">
   <img src="assets/screenshot-mobile.png" width="320" alt="AetherType on a narrow screen" />
@@ -155,15 +155,32 @@ The same file adapts from a 500 px phone viewport up to a wide desktop sheet. Th
 
 ```text
 .
-├── index.html                  # the entire assessment
+├── index.html                  # page structure and content
+├── styles.css                  # archival theme, components, and print rules
+├── script.js                   # questions, scoring, zodiac inference, report
+├── tailwind.config.js          # Tailwind CDN theme (fonts, dark mode)
 ├── README.md
 └── assets/
     ├── icon.svg                # monogram / favicon
+    ├── questions.txt           # readable 50-question reference for contributors
     ├── screenshot-start.png
     ├── screenshot-quiz.png
     ├── screenshot-mobile.png
     └── screenshot-report.png
 ```
+
+## 🤝 Contributing
+
+The question bank is defined in `script.js` under `QUESTIONS`. A plain-text mirror lives in [`assets/questions.txt`](assets/questions.txt) for review, translation, and quick reference.
+
+When rewording an item:
+
+- keep its `id`, `axis`, `pole`, and `weight` unchanged,
+- keep the statement in first person, plain language, and one clear idea,
+- review the item's `agreeZodiac` / `disagreeZodiac` weights if the meaning changes,
+- update `assets/questions.txt` to match.
+
+There is no build step. Edit the files, refresh the page, and you're done.
 
 ## 🎛 Demo mode
 
@@ -184,5 +201,5 @@ AetherType is a static page hosted on Vercel, with no backend and no analytics. 
 The four-letter breakdown is inspired by established Jungian and Big Five trait psychology, but this is an independent, unofficial assessment — not a clinical instrument. The zodiac guess and A–SSS rank are inferred from your selected behaviors, not from birth dates, and are meant for self-reflection and fun rather than diagnosis or prediction.
 
 <div align="center">
-  <sub>Set in Newsreader, Inter, and JetBrains Mono. Built as one HTML file, because constraints are fun.</sub>
+  <sub>Set in Newsreader, Inter, and JetBrains Mono. Built with plain HTML, CSS, and JavaScript — no framework, no build step.</sub>
 </div>

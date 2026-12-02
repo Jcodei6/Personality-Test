@@ -1,0 +1,587 @@
+/* =========================================================================
+       HALLMARK ARCHIVAL SPECIMEN TOKENS
+       Default: Warm Archival Paper (#F6F4EF) & Crisp Ivory Sheet (#FCFBF8)
+       Dark Toggle: True Off-Black (#111113) & Neutral Charcoal (#18181B)
+       Strictly zero gradients, zero generic SaaS cards, crisp hairline rules
+       ========================================================================= */
+    :root {
+      color-scheme: light;
+      --bg-paper: #F6F4EF;
+      --bg-sheet: #FCFBF8;
+      --bg-tint: #EFECE4;
+      --bg-hover: #EAE6DC;
+      --bg-selected: #E8E2D5;
+      --rule-hairline: #D8D3C8;
+      --rule-strong: #141413;
+      --ink-primary: #141413;
+      --ink-secondary: #57544E;
+      --ink-muted: #6B675F;
+      --ink-accent: #B83A2D;
+      --ink-accent-hover: #992D22;
+      --bar-track: #E4DFD4;
+      --bar-muted: #C9C3B6;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-paper: #111113;
+      --bg-sheet: #18181B;
+      --bg-tint: #202024;
+      --bg-hover: #26262B;
+      --bg-selected: #2B2A2F;
+      --rule-hairline: #2E2E33;
+      --rule-strong: #F2F1ED;
+      --ink-primary: #F2F1ED;
+      --ink-secondary: #A1A09B;
+      --ink-muted: #8A8882;
+      --ink-accent: #E06D5E;
+      --ink-accent-hover: #C85A4B;
+      --bar-track: #27272B;
+      --bar-muted: #3E3E45;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Archival Sheet & Hairline Rules */
+    .specimen-sheet {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+    }
+
+    .specimen-band {
+      background-color: var(--bg-tint);
+      border-top: 1px solid var(--rule-hairline);
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .hairline-t { border-top: 1px solid var(--rule-hairline); }
+    .hairline-b { border-bottom: 1px solid var(--rule-hairline); }
+    .hairline-r { border-right: 1px solid var(--rule-hairline); }
+    .strong-rule-b { border-bottom: 1.5px solid var(--rule-strong); }
+
+    /* Responsive variants used by the dossier grid (Tailwind cannot generate these custom classes) */
+    @media (min-width: 768px) {
+      .md\:hairline-r { border-right: 1px solid var(--rule-hairline); }
+      .md\:hairline-b { border-bottom: 1px solid var(--rule-hairline); }
+    }
+
+    .ink-primary { color: var(--ink-primary); }
+    .ink-secondary { color: var(--ink-secondary); }
+    .ink-muted { color: var(--ink-muted); }
+    .ink-accent { color: var(--ink-accent); }
+
+    /* One Primary Filled Action + Quiet Secondary Text/Rule Action */
+    .btn-primary-ink {
+      background-color: var(--ink-primary);
+      color: var(--bg-sheet);
+      border: 1px solid var(--ink-primary);
+      border-radius: 3px;
+      transition: background-color 140ms ease, opacity 140ms ease;
+    }
+
+    .btn-primary-ink:hover {
+      opacity: 0.88;
+    }
+
+    .btn-ghost-rule {
+      background-color: transparent;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--rule-hairline);
+      padding-bottom: 2px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-ghost-rule:hover {
+      color: var(--ink-primary);
+      border-color: var(--ink-primary);
+    }
+
+    .btn-subtle-outline {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-subtle-outline:hover {
+      background-color: var(--bg-tint);
+      border-color: var(--ink-primary);
+    }
+
+    /* Clean Archival Text Input */
+    .specimen-input {
+      background-color: transparent;
+      border-bottom: 1.5px solid var(--rule-hairline);
+      color: var(--ink-primary);
+      border-radius: 0;
+      transition: border-color 140ms ease;
+    }
+
+    .specimen-input::placeholder {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .specimen-input:focus {
+      border-color: var(--ink-primary);
+      outline: none;
+    }
+
+    /* Tactile Specimen Response Rows */
+    .response-row {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .response-row:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--ink-primary);
+    }
+
+    .response-row:active {
+      transform: translateY(1px);
+    }
+
+    .response-row[aria-pressed="true"] {
+      background-color: var(--bg-selected);
+      border-color: var(--ink-primary);
+      box-shadow: inset 3px 0 0 var(--ink-accent);
+    }
+
+    .index-tag {
+      border: 1px solid var(--rule-hairline);
+      background-color: var(--bg-paper);
+      color: var(--ink-secondary);
+      border-radius: 2px;
+    }
+
+    /* Accessible Focus Ring */
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink-accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       ARCHIVAL CLASS RANK STAMPS (A THROUGH SSS)
+       Distinguished by double-rule/border weight & ink color—never color alone
+       ========================================================================= */
+    .stamp-SSS {
+      border: 2px double var(--ink-accent);
+      background-color: var(--bg-tint);
+      color: var(--ink-accent);
+    }
+
+    .stamp-SS {
+      border: 2px solid var(--ink-primary);
+      background-color: var(--bg-tint);
+      color: var(--ink-primary);
+    }
+
+    .stamp-S {
+      border: 1.5px solid var(--ink-accent);
+      background-color: var(--bg-sheet);
+      color: var(--ink-accent);
+    }
+
+    .stamp-AAA {
+      border: 1.5px solid var(--ink-primary);
+      background-color: var(--bg-sheet);
+      color: var(--ink-primary);
+    }
+
+    .stamp-AA {
+      border: 1px solid var(--ink-primary);
+      background-color: var(--bg-sheet);
+      color: var(--ink-secondary);
+    }
+
+    .stamp-A {
+      border: 1px dashed var(--rule-hairline);
+      background-color: var(--bg-sheet);
+      color: var(--ink-secondary);
+    }
+
+    /* Smooth View & Item Transitions */
+    .view-fade {
+      animation: viewFade 180ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .item-transition {
+      animation: itemSlide 150ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes itemSlide {
+      from { opacity: 0.4; transform: translateX(3px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-fade,
+      .item-transition {
+        animation: none !important;
+      }
+      .response-row,
+      #quiz-progress-fill,
+      #toast-box,
+      body {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      /* Force light archival tokens so dark-mode users still get readable print/PDF output */
+      :root,
+      html.dark {
+        --bg-paper: #FFFFFF;
+        --bg-sheet: #FFFFFF;
+        --bg-tint: #F3F1EA;
+        --bg-hover: #F3F1EA;
+        --bg-selected: #EDE8DD;
+        --rule-hairline: #C9C4B8;
+        --rule-strong: #141413;
+        --ink-primary: #141413;
+        --ink-secondary: #3F3C37;
+        --ink-muted: #5E5A53;
+        --ink-accent: #A93226;
+        --bar-track: #E4DFD4;
+        --bar-muted: #C9C3B6;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #141413 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print,
+      #toast-box {
+        display: none !important;
+      }
+      .view-fade,
+      .item-transition {
+        animation: none !important;
+      }
+    }
+
+    /* =========================================================================
+       PRINT / PDF DOSSIER LAYOUT
+       One-sheet editorial grid that adapts to Letter, A4, and narrow paper:
+       header across the top, narrative left, reasoning right, takeaways below.
+       ========================================================================= */
+    @page {
+      margin: 10mm 11mm 10mm;
+    }
+
+    .print-only { display: none; }
+
+    @media print {
+      html,
+      body {
+        min-height: 0 !important;
+      }
+
+      body {
+        display: block !important;
+      }
+
+      main {
+        display: block !important;
+        max-width: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #screen-report {
+        margin: 0 !important;
+      }
+
+      #screen-report > * {
+        margin-top: 0 !important;
+      }
+
+      .print-only {
+        display: block !important;
+        font-size: 12pt !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1.5mm !important;
+      }
+
+      .report-toolbar {
+        display: block !important;
+        margin: 0 0 3mm 0 !important;
+      }
+
+      .report-toolbar .report-actions {
+        display: none !important;
+      }
+
+      .report-toolbar > div:first-child {
+        font-size: 8.5pt !important;
+      }
+
+      /* One-sheet grid: header full width, summary + traits left, why right */
+      #screen-report .specimen-sheet {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto auto auto !important;
+        background: #FFFFFF !important;
+        border: 1px solid #C9C4B8 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        overflow-wrap: break-word !important;
+      }
+
+      #screen-report .report-head {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+        display: grid !important;
+        grid-template-columns: 5fr 4fr 3fr !important;
+        gap: 10px !important;
+        align-items: start !important;
+        padding: 9px 14px !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-head > div {
+        padding: 0 !important;
+        border: 0 !important;
+      }
+
+      #screen-report .report-head > div:first-child {
+        padding-right: 10px !important;
+        border-right: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-head > div:nth-child(2) {
+        padding: 0 10px !important;
+      }
+
+      #screen-report .report-head > div:last-child {
+        display: flex !important;
+        justify-content: flex-end !important;
+      }
+
+      #rep-mbti { font-size: 24pt !important; line-height: 1 !important; }
+      #rep-title { font-size: 11.5pt !important; }
+      #rep-zodiac-name { font-size: 14pt !important; }
+      #rep-summary { font-size: 9.5pt !important; line-height: 1.4 !important; }
+
+      #rep-tier-card {
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 6px 8px !important;
+      }
+
+      #rep-tier-rank { font-size: 22pt !important; line-height: 1.05 !important; }
+      #rep-tier-label { font-size: 9.5pt !important; }
+
+      #screen-report h3 {
+        font-size: 11.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      /* Left column: plain-language summary, then the four axes */
+      #screen-report .report-summary {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        padding: 9px 14px !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-traits {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        padding: 9px 14px !important;
+        border-bottom: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-traits > * + * {
+        margin-top: 5px !important;
+      }
+
+      #screen-report .report-traits #rep-axes-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px 16px !important;
+      }
+
+      #screen-report .report-traits #rep-axes-grid > div {
+        padding-bottom: 4px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Right column: explanation and score rationale */
+      #screen-report .report-why {
+        grid-column: 2 !important;
+        grid-row: 2 / span 2 !important;
+        display: block !important;
+        padding: 0 !important;
+        border-left: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-why > div {
+        padding: 9px 14px !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-why > div:last-child {
+        border-bottom: 0 !important;
+      }
+
+      /* Full-width takeaways */
+      #screen-report .report-practicals {
+        grid-column: 1 / -1 !important;
+        grid-row: 4 !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        padding: 0 !important;
+        border-top: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-practicals > div {
+        padding: 9px 14px !important;
+        border: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-practicals > div:first-child,
+      #screen-report .report-practicals > div:nth-child(2) {
+        border-right: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-practicals li {
+        margin-top: 3px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Compact, legible body copy for paper */
+      #screen-report .report-why p,
+      #screen-report .report-traits p,
+      #screen-report .report-practicals li {
+        font-size: 8.3pt !important;
+        line-height: 1.36 !important;
+      }
+
+      #screen-report .report-traits h4,
+      #screen-report .report-traits .text-xs {
+        font-size: 7.8pt !important;
+      }
+
+      /* Keep headings with their content */
+      #screen-report h1,
+      #screen-report h2,
+      #screen-report h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      #screen-report > p {
+        margin-top: 3mm !important;
+        font-size: 7.8pt !important;
+        line-height: 1.4 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .specimen-sheet,
+      #screen-report .specimen-sheet * {
+        box-shadow: none !important;
+      }
+    }
+
+    /* Narrow paper (A5 and similar): stack instead of squeezing columns */
+    @media print and (max-width: 640px) {
+      #screen-report .specimen-sheet {
+        display: block !important;
+      }
+
+      #screen-report .report-head {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+
+      #screen-report .report-head > div:last-child {
+        grid-column: 1 / -1 !important;
+        justify-content: flex-start !important;
+        margin-top: 4px !important;
+      }
+
+      #screen-report .report-head > div:nth-child(2) {
+        border-right: 0 !important;
+      }
+
+      #screen-report .report-summary,
+      #screen-report .report-traits {
+        border-bottom: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-why {
+        border-left: 0 !important;
+        border-top: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-practicals {
+        grid-template-columns: 1fr !important;
+      }
+
+      #screen-report .report-practicals > div {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-practicals > div:last-child {
+        border-bottom: 0 !important;
+      }
+    }
+
+/* =========================================================================
+   COMPONENT HOOKS
+   Small style hooks moved out of the HTML so markup stays presentational-free.
+   ========================================================================= */
+.site-header { background-color: var(--bg-paper); }
+.toast-accent { border-left-color: var(--ink-accent); }
+.progress-track { background-color: var(--bar-track); }
+.progress-fill { width: 2%; background-color: var(--ink-accent); }
+.tier-score-rule { border-top-color: color-mix(in srgb, currentColor 25%, transparent); }
+
+.axis-bar-track { background-color: var(--bar-track); }
+.axis-bar-fill { height: 100%; }
+.axis-bar-fill.is-accent { background-color: var(--ink-accent); }
+.axis-bar-fill.is-muted { background-color: var(--bar-muted); }

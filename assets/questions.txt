@@ -1,0 +1,229 @@
+AetherType - 50-Question Bank
+==============================
+
+Reference copy of the statements used by the assessment.
+The app reads from script.js; this file is for contributors, review, and translation.
+
+Answer scale
+------------
+1 = Agree
+2 = Mild / Not Sure
+3 = Disagree
+
+Axis key
+--------
+EI = Social Energy (E = Extraversion / I = Introversion)
+NS = How You Think (N = Intuition / S = Sensing)
+TF = How You Decide (T = Thinking / F = Feeling)
+JP = How You Plan (J = Judging / P = Perceiving)
+
+Questions
+---------
+
+01. Social Recharge
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.15
+    After a busy week, talking with people gives me more energy than spending time alone.
+
+02. Thinking Before Speaking
+    Axis: EI (Social Energy) | Pole: I | Weight: 1.00
+    I like to sort out my thoughts before I speak in a group.
+
+03. Breaking the Ice
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.00
+    In a room full of new people, I usually introduce myself first.
+
+04. Social Battery
+    Axis: EI (Social Energy) | Pole: I | Weight: 1.15
+    Even when I like everyone there, a long time socializing leaves me drained.
+
+05. Talking Ideas Out
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.00
+    Saying an idea out loud helps me understand it better than thinking alone.
+
+06. Close Circle
+    Axis: EI (Social Energy) | Pole: I | Weight: 1.00
+    I would rather have a few close friends than a large group of casual ones.
+
+07. Open Expressiveness
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.00
+    People can usually tell how I feel because I show my reactions openly.
+
+08. Quiet Focus
+    Axis: EI (Social Energy) | Pole: I | Weight: 1.00
+    I think best when I have quiet time with no interruptions.
+
+09. Group Energy
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.00
+    Fast group brainstorming gives me energy and brings out my best ideas.
+
+10. Measured Replies
+    Axis: EI (Social Energy) | Pole: I | Weight: 1.00
+    When I am asked something important, I like to pause and think before I answer.
+
+11. Weekend Pace
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.00
+    I feel restless if I spend a whole weekend at home without seeing anyone.
+
+12. Observing First
+    Axis: EI (Social Energy) | Pole: I | Weight: 1.00
+    In big meetings, I usually listen first and speak only when I have something clear to say.
+
+13. Lively Environments
+    Axis: EI (Social Energy) | Pole: E | Weight: 1.00
+    I enjoy being in the middle of busy events with lots of conversations.
+
+14. Big-Picture Patterns
+    Axis: NS (How You Think) | Pole: N | Weight: 1.15
+    I care more about big patterns and future possibilities than everyday details.
+
+15. Proven Facts
+    Axis: NS (How You Think) | Pole: S | Weight: 1.15
+    I trust real experience and facts more than theories or guesses.
+
+16. Metaphors & Symbols
+    Axis: NS (How You Think) | Pole: N | Weight: 1.00
+    I often use stories or comparisons to explain an idea.
+
+17. Noticing Details
+    Axis: NS (How You Think) | Pole: S | Weight: 1.00
+    I quickly notice small changes in a room or in how something is put together.
+
+18. Looking Ahead
+    Axis: NS (How You Think) | Pole: N | Weight: 1.00
+    I spend more time imagining the future than thinking about today’s errands.
+
+19. Step-by-Step Learning
+    Axis: NS (How You Think) | Pole: S | Weight: 1.00
+    When I learn something new, I prefer clear steps and real examples.
+
+20. Fresh Approaches
+    Axis: NS (How You Think) | Pole: N | Weight: 1.00
+    I get excited about finding a new way to do something instead of the usual way.
+
+21. Practical Results
+    Axis: NS (How You Think) | Pole: S | Weight: 1.00
+    I judge an idea by whether it works in real life right now.
+
+22. Reading Between Lines
+    Axis: NS (How You Think) | Pole: N | Weight: 1.00
+    I often look for the deeper meaning behind what people say.
+
+23. Hands-On Focus
+    Axis: NS (How You Think) | Pole: S | Weight: 1.00
+    I feel most satisfied when I can see clear progress on practical tasks.
+
+24. What-If Thinking
+    Axis: NS (How You Think) | Pole: N | Weight: 1.00
+    One interesting idea often starts a chain of "what if" thoughts in my mind.
+
+25. Accurate Recall
+    Axis: NS (How You Think) | Pole: S | Weight: 1.00
+    When I tell a story, I remember the exact facts, numbers, and order of events.
+
+26. Deep Questions
+    Axis: NS (How You Think) | Pole: N | Weight: 1.00
+    I enjoy talking about big life questions even when there is no practical answer.
+
+27. Logic Over Harmony
+    Axis: TF (How You Decide) | Pole: T | Weight: 1.15
+    When a decision is hard, I put logic first, even if it upsets someone.
+
+28. People Impact First
+    Axis: TF (How You Decide) | Pole: F | Weight: 1.15
+    Before I choose, I think about how everyone involved will feel.
+
+29. Stepping Back
+    Axis: TF (How You Decide) | Pole: T | Weight: 1.00
+    I can set my feelings aside to judge whether an argument makes sense.
+
+30. Sensing the Room
+    Axis: TF (How You Decide) | Pole: F | Weight: 1.00
+    I notice right away when a room feels tense, and I want to make it better.
+
+31. Direct Honesty
+    Axis: TF (How You Decide) | Pole: T | Weight: 1.00
+    I think honest feedback is more respectful than softening it to protect someone’s feelings.
+
+32. Gentle Feedback
+    Axis: TF (How You Decide) | Pole: F | Weight: 1.00
+    When I give criticism, I add encouragement so the other person feels supported.
+
+33. Consistent Rules
+    Axis: TF (How You Decide) | Pole: T | Weight: 1.00
+    Being fair means applying the same rules to everyone, with no exceptions.
+
+34. Individual Context
+    Axis: TF (How You Decide) | Pole: F | Weight: 1.00
+    Being fair means considering each person’s situation and feelings before judging.
+
+35. Fixing the Problem
+    Axis: TF (How You Decide) | Pole: T | Weight: 1.00
+    When a friend shares a problem, my first instinct is to find the cause and suggest a solution.
+
+36. Listening First
+    Axis: TF (How You Decide) | Pole: F | Weight: 1.00
+    When a friend is upset, I listen and comfort them before giving advice.
+
+37. Friendly Debate
+    Axis: TF (How You Decide) | Pole: T | Weight: 1.00
+    I enjoy a good debate about ideas and rarely take disagreement personally.
+
+38. Heart-Led Choices
+    Axis: TF (How You Decide) | Pole: F | Weight: 1.00
+    My biggest life choices are guided by my values and what feels meaningful to me.
+
+39. Settled Plans
+    Axis: JP (How You Plan) | Pole: J | Weight: 1.15
+    I feel calmer once a plan is decided and on my calendar.
+
+40. Keeping Options Open
+    Axis: JP (How You Plan) | Pole: P | Weight: 1.15
+    I like to keep my options open in case something better comes along.
+
+41. Lists & Schedules
+    Axis: JP (How You Plan) | Pole: J | Weight: 1.00
+    I do my best work with a clear schedule, a to-do list, and set milestones.
+
+42. Flexible Flow
+    Axis: JP (How You Plan) | Pole: P | Weight: 1.00
+    Strict schedules feel too tight; I work best when I can follow my energy and curiosity.
+
+43. Finishing Early
+    Axis: JP (How You Plan) | Pole: J | Weight: 1.00
+    I prefer to finish important work early instead of rushing at the deadline.
+
+44. Last-Minute Spark
+    Axis: JP (How You Plan) | Pole: P | Weight: 1.00
+    A close deadline sharpens my focus and gives me a burst of creative energy.
+
+45. Tidy Space
+    Axis: JP (How You Plan) | Pole: J | Weight: 1.00
+    An organized workspace and a steady routine help keep my mind clear.
+
+46. Spontaneous Detours
+    Axis: JP (How You Plan) | Pole: P | Weight: 1.00
+    On trips or projects, I enjoy unexpected detours more than a strict plan.
+
+47. One Task at a Time
+    Axis: JP (How You Plan) | Pole: J | Weight: 1.00
+    I prefer to finish one project completely before starting another.
+
+48. Juggling Projects
+    Axis: JP (How You Plan) | Pole: P | Weight: 1.00
+    I enjoy having several projects going at once and switching whenever inspiration hits.
+
+49. Reliable Commitments
+    Axis: JP (How You Plan) | Pole: J | Weight: 1.00
+    Last-minute changes to plans frustrate me because I have already prepared for them.
+
+50. Flexible Rules
+    Axis: JP (How You Plan) | Pole: P | Weight: 1.00
+    I treat most rules and deadlines as flexible guidelines, not fixed walls.
+
+Notes for contributors
+----------------------
+- The live app reads questions from script.js, not this file.
+- Keep the id, axis, pole, and weight unchanged when only rewording a question.
+- If you change what a question means, review its zodiac affinity weights in script.js.
+- Update this reference file whenever the question bank changes.
+- Keep each statement in first person, plain language, and one clear idea.
