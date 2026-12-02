@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A fifty-question personality and zodiac assessment that infers your 16-type personality, closest zodiac sign, and a Class A–SSS rank." />
+  <meta name="theme-color" content="#F6F4EF" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <title>AetherType — Personality &amp; Zodiac Dossier</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Specimen Typography: Newsreader (Editorial Serif), Inter (Humanist Sans), JetBrains Mono (Specimen Indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       HALLMARK ARCHIVAL SPECIMEN TOKENS
+       Default: Warm Archival Paper (#F6F4EF) & Crisp Ivory Sheet (#FCFBF8)
+       Dark Toggle: True Off-Black (#111113) & Neutral Charcoal (#18181B)
+       Strictly zero gradients, zero generic SaaS cards, crisp hairline rules
+       ========================================================================= */
+    :root {
+      color-scheme: light;
+      --bg-paper: #F6F4EF;
+      --bg-sheet: #FCFBF8;
+      --bg-tint: #EFECE4;
+      --bg-hover: #EAE6DC;
+      --bg-selected: #E8E2D5;
+      --rule-hairline: #D8D3C8;
+      --rule-strong: #141413;
+      --ink-primary: #141413;
+      --ink-secondary: #57544E;
+      --ink-muted: #6B675F;
+      --ink-accent: #B83A2D;
+      --ink-accent-hover: #992D22;
+      --bar-track: #E4DFD4;
+      --bar-muted: #C9C3B6;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-paper: #111113;
+      --bg-sheet: #18181B;
+      --bg-tint: #202024;
+      --bg-hover: #26262B;
+      --bg-selected: #2B2A2F;
+      --rule-hairline: #2E2E33;
+      --rule-strong: #F2F1ED;
+      --ink-primary: #F2F1ED;
+      --ink-secondary: #A1A09B;
+      --ink-muted: #8A8882;
+      --ink-accent: #E06D5E;
+      --ink-accent-hover: #C85A4B;
+      --bar-track: #27272B;
+      --bar-muted: #3E3E45;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Archival Sheet & Hairline Rules */
+    .specimen-sheet {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+    }
+
+    .specimen-band {
+      background-color: var(--bg-tint);
+      border-top: 1px solid var(--rule-hairline);
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .hairline-t { border-top: 1px solid var(--rule-hairline); }
+    .hairline-b { border-bottom: 1px solid var(--rule-hairline); }
+    .hairline-r { border-right: 1px solid var(--rule-hairline); }
+    .strong-rule-b { border-bottom: 1.5px solid var(--rule-strong); }
+
+    /* Responsive variants used by the dossier grid (Tailwind cannot generate these custom classes) */
+    @media (min-width: 768px) {
+      .md\:hairline-r { border-right: 1px solid var(--rule-hairline); }
+      .md\:hairline-b { border-bottom: 1px solid var(--rule-hairline); }
+    }
+
+    .ink-primary { color: var(--ink-primary); }
+    .ink-secondary { color: var(--ink-secondary); }
+    .ink-muted { color: var(--ink-muted); }
+    .ink-accent { color: var(--ink-accent); }
+
+    /* One Primary Filled Action + Quiet Secondary Text/Rule Action */
+    .btn-primary-ink {
+      background-color: var(--ink-primary);
+      color: var(--bg-sheet);
+      border: 1px solid var(--ink-primary);
+      border-radius: 3px;
+      transition: background-color 140ms ease, opacity 140ms ease;
+    }
+
+    .btn-primary-ink:hover {
+      opacity: 0.88;
+    }
+
+    .btn-ghost-rule {
+      background-color: transparent;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--rule-hairline);
+      padding-bottom: 2px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-ghost-rule:hover {
+      color: var(--ink-primary);
+      border-color: var(--ink-primary);
+    }
+
+    .btn-subtle-outline {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-subtle-outline:hover {
+      background-color: var(--bg-tint);
+      border-color: var(--ink-primary);
+    }
+
+    /* Clean Archival Text Input */
+    .specimen-input {
+      background-color: transparent;
+      border-bottom: 1.5px solid var(--rule-hairline);
+      color: var(--ink-primary);
+      border-radius: 0;
+      transition: border-color 140ms ease;
+    }
+
+    .specimen-input::placeholder {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .specimen-input:focus {
+      border-color: var(--ink-primary);
+      outline: none;
+    }
+
+    /* Tactile Specimen Response Rows */
+    .response-row {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 3px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .response-row:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--ink-primary);
+    }
+
+    .response-row:active {
+      transform: translateY(1px);
+    }
+
+    .response-row[aria-pressed="true"] {
+      background-color: var(--bg-selected);
+      border-color: var(--ink-primary);
+      box-shadow: inset 3px 0 0 var(--ink-accent);
+    }
+
+    .index-tag {
+      border: 1px solid var(--rule-hairline);
+      background-color: var(--bg-paper);
+      color: var(--ink-secondary);
+      border-radius: 2px;
+    }
+
+    /* Accessible Focus Ring */
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink-accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       ARCHIVAL CLASS RANK STAMPS (A THROUGH SSS)
+       Distinguished by double-rule/border weight & ink color—never color alone
+       ========================================================================= */
+    .stamp-SSS {
+      border: 2px double var(--ink-accent);
+      background-color: var(--bg-tint);
+      color: var(--ink-accent);
+    }
+
+    .stamp-SS {
+      border: 2px solid var(--ink-primary);
+      background-color: var(--bg-tint);
+      color: var(--ink-primary);
+    }
+
+    .stamp-S {
+      border: 1.5px solid var(--ink-accent);
+      background-color: var(--bg-sheet);
+      color: var(--ink-accent);
+    }
+
+    .stamp-AAA {
+      border: 1.5px solid var(--ink-primary);
+      background-color: var(--bg-sheet);
+      color: var(--ink-primary);
+    }
+
+    .stamp-AA {
+      border: 1px solid var(--ink-primary);
+      background-color: var(--bg-sheet);
+      color: var(--ink-secondary);
+    }
+
+    .stamp-A {
+      border: 1px dashed var(--rule-hairline);
+      background-color: var(--bg-sheet);
+      color: var(--ink-secondary);
+    }
+
+    /* Smooth View & Item Transitions */
+    .view-fade {
+      animation: viewFade 180ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .item-transition {
+      animation: itemSlide 150ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes itemSlide {
+      from { opacity: 0.4; transform: translateX(3px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-fade,
+      .item-transition {
+        animation: none !important;
+      }
+      .response-row,
+      #quiz-progress-fill,
+      #toast-box,
+      body {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      /* Force light archival tokens so dark-mode users still get readable print/PDF output */
+      :root,
+      html.dark {
+        --bg-paper: #FFFFFF;
+        --bg-sheet: #FFFFFF;
+        --bg-tint: #F3F1EA;
+        --bg-hover: #F3F1EA;
+        --bg-selected: #EDE8DD;
+        --rule-hairline: #C9C4B8;
+        --rule-strong: #141413;
+        --ink-primary: #141413;
+        --ink-secondary: #3F3C37;
+        --ink-muted: #5E5A53;
+        --ink-accent: #A93226;
+        --bar-track: #E4DFD4;
+        --bar-muted: #C9C3B6;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #141413 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print,
+      #toast-box {
+        display: none !important;
+      }
+      .view-fade,
+      .item-transition {
+        animation: none !important;
+      }
+    }
+
+    /* =========================================================================
+       PRINT / PDF DOSSIER LAYOUT
+       One-sheet editorial grid that adapts to Letter, A4, and narrow paper:
+       header across the top, narrative left, reasoning right, takeaways below.
+       ========================================================================= */
+    @page {
+      margin: 10mm 11mm 10mm;
+    }
+
+    .print-only { display: none; }
+
+    @media print {
+      html,
+      body {
+        min-height: 0 !important;
+      }
+
+      body {
+        display: block !important;
+      }
+
+      main {
+        display: block !important;
+        max-width: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #screen-report {
+        margin: 0 !important;
+      }
+
+      #screen-report > * {
+        margin-top: 0 !important;
+      }
+
+      .print-only {
+        display: block !important;
+        font-size: 12pt !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1.5mm !important;
+      }
+
+      .report-toolbar {
+        display: block !important;
+        margin: 0 0 3mm 0 !important;
+      }
+
+      .report-toolbar .report-actions {
+        display: none !important;
+      }
+
+      .report-toolbar > div:first-child {
+        font-size: 8.5pt !important;
+      }
+
+      /* One-sheet grid: header full width, summary + traits left, why right */
+      #screen-report .specimen-sheet {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto auto auto !important;
+        background: #FFFFFF !important;
+        border: 1px solid #C9C4B8 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        overflow-wrap: break-word !important;
+      }
+
+      #screen-report .report-head {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+        display: grid !important;
+        grid-template-columns: 5fr 4fr 3fr !important;
+        gap: 10px !important;
+        align-items: start !important;
+        padding: 9px 14px !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-head > div {
+        padding: 0 !important;
+        border: 0 !important;
+      }
+
+      #screen-report .report-head > div:first-child {
+        padding-right: 10px !important;
+        border-right: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-head > div:nth-child(2) {
+        padding: 0 10px !important;
+      }
+
+      #screen-report .report-head > div:last-child {
+        display: flex !important;
+        justify-content: flex-end !important;
+      }
+
+      #rep-mbti { font-size: 24pt !important; line-height: 1 !important; }
+      #rep-title { font-size: 11.5pt !important; }
+      #rep-zodiac-name { font-size: 14pt !important; }
+      #rep-summary { font-size: 9.5pt !important; line-height: 1.4 !important; }
+
+      #rep-tier-card {
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 6px 8px !important;
+      }
+
+      #rep-tier-rank { font-size: 22pt !important; line-height: 1.05 !important; }
+      #rep-tier-label { font-size: 9.5pt !important; }
+
+      #screen-report h3 {
+        font-size: 11.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      /* Left column: plain-language summary, then the four axes */
+      #screen-report .report-summary {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        padding: 9px 14px !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-traits {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        padding: 9px 14px !important;
+        border-bottom: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-traits > * + * {
+        margin-top: 5px !important;
+      }
+
+      #screen-report .report-traits #rep-axes-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px 16px !important;
+      }
+
+      #screen-report .report-traits #rep-axes-grid > div {
+        padding-bottom: 4px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Right column: explanation and score rationale */
+      #screen-report .report-why {
+        grid-column: 2 !important;
+        grid-row: 2 / span 2 !important;
+        display: block !important;
+        padding: 0 !important;
+        border-left: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-why > div {
+        padding: 9px 14px !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-why > div:last-child {
+        border-bottom: 0 !important;
+      }
+
+      /* Full-width takeaways */
+      #screen-report .report-practicals {
+        grid-column: 1 / -1 !important;
+        grid-row: 4 !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        padding: 0 !important;
+        border-top: 1px solid var(--rule-hairline) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-practicals > div {
+        padding: 9px 14px !important;
+        border: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .report-practicals > div:first-child,
+      #screen-report .report-practicals > div:nth-child(2) {
+        border-right: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-practicals li {
+        margin-top: 3px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Compact, legible body copy for paper */
+      #screen-report .report-why p,
+      #screen-report .report-traits p,
+      #screen-report .report-practicals li {
+        font-size: 8.3pt !important;
+        line-height: 1.36 !important;
+      }
+
+      #screen-report .report-traits h4,
+      #screen-report .report-traits .text-xs {
+        font-size: 7.8pt !important;
+      }
+
+      /* Keep headings with their content */
+      #screen-report h1,
+      #screen-report h2,
+      #screen-report h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      #screen-report > p {
+        margin-top: 3mm !important;
+        font-size: 7.8pt !important;
+        line-height: 1.4 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #screen-report .specimen-sheet,
+      #screen-report .specimen-sheet * {
+        box-shadow: none !important;
+      }
+    }
+
+    /* Narrow paper (A5 and similar): stack instead of squeezing columns */
+    @media print and (max-width: 640px) {
+      #screen-report .specimen-sheet {
+        display: block !important;
+      }
+
+      #screen-report .report-head {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+
+      #screen-report .report-head > div:last-child {
+        grid-column: 1 / -1 !important;
+        justify-content: flex-start !important;
+        margin-top: 4px !important;
+      }
+
+      #screen-report .report-head > div:nth-child(2) {
+        border-right: 0 !important;
+      }
+
+      #screen-report .report-summary,
+      #screen-report .report-traits {
+        border-bottom: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-why {
+        border-left: 0 !important;
+        border-top: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-practicals {
+        grid-template-columns: 1fr !important;
+      }
+
+      #screen-report .report-practicals > div {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--rule-hairline) !important;
+      }
+
+      #screen-report .report-practicals > div:last-child {
+        border-bottom: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex flex-col justify-between">
+
+  <!-- ======================================================================= -->
+  <!-- RESTRAINED EDITORIAL MASTHEAD (BRAND + THEME TOGGLE ONLY)               -->
+  <!-- ======================================================================= -->
+  <header class="w-full hairline-b no-print" style="background-color: var(--bg-paper);">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <button
+        type="button"
+        onclick="resetToHome()"
+        aria-label="AetherType No. 50 — return to front sheet"
+        class="flex items-center gap-2.5 text-left cursor-pointer py-1"
+      >
+        <svg class="w-5 h-5 shrink-0 ink-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.3" />
+          <path d="M7.6 16.9 12 7.1l4.4 9.8M9.4 13.9h5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="18.4" cy="5.6" r="1.5" fill="currentColor" />
+        </svg>
+        <span class="font-serif text-xl font-semibold tracking-tight ink-primary">
+          AetherType
+        </span>
+        <span class="font-mono text-[11px] ink-muted">
+          No. 50
+        </span>
+      </button>
+
+      <div class="flex items-center gap-5">
+        <button
+          type="button"
+          id="nav-reset-btn"
+          onclick="resetToHome()"
+          aria-label="Start over"
+          class="hidden btn-ghost-rule text-xs font-mono cursor-pointer"
+        >
+          Start Over
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          aria-label="Switch between Light Paper and Off-Black Dark Mode"
+          class="btn-subtle-outline px-2.5 py-1 text-xs font-mono inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none">
+              <path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span id="theme-toggle-label" class="hidden sm:inline">Off-Black</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-Blocking Status Toast -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-200 pointer-events-none">
+    <div class="specimen-sheet px-4 py-2.5 border-l-2 flex items-center gap-2 text-xs font-mono ink-primary" style="border-left-color: var(--ink-accent);">
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN ARCHIVAL WORKSPACE                                                 -->
+  <!-- ======================================================================= -->
+  <main class="w-full max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14 flex-grow flex flex-col justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: EDITORIAL FRONT SHEET (ONBOARDING)                          -->
+    <!-- ===================================================================== -->
+    <section id="screen-start" class="view-fade w-full" aria-labelledby="entry-heading">
+      <div class="specimen-sheet p-7 sm:p-11 space-y-8">
+        <!-- Title & Plain-English Explanation (Zero uppercase eyebrow, zero multi-colored headline) -->
+        <div class="space-y-4 pb-7 strong-rule-b">
+          <h1 id="entry-heading" class="font-serif text-3xl sm:text-4xl font-medium tracking-tight ink-primary leading-[1.15]">
+            A fifty-question portrait of how you think, decide, and align with the zodiac.
+          </h1>
+          <p class="text-[15px] ink-secondary leading-relaxed max-w-2xl">
+            Answer fifty short statements about your everyday habits and instincts. Do not enter a birthday or pick a zodiac sign—this assessment reads the patterns in your choices to find your 16-personality type, guess your closest zodiac match, and award a Class A through SSS rank.
+          </p>
+        </div>
+
+        <!-- Numbered Editorial Index (Asymmetric list instead of SaaS cards) -->
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-7 hairline-b">
+          <div class="space-y-1">
+            <dt class="font-mono text-xs ink-accent tabular-nums">01 — Fifty Statements</dt>
+            <dd class="text-sm ink-secondary leading-snug">
+              Grounded in Jungian psychology and Big Five personality research.
+            </dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="font-mono text-xs ink-accent tabular-nums">02 — Blind Zodiac Guess</dt>
+            <dd class="text-sm ink-secondary leading-snug">
+              Inferred strictly from your answers across all twelve signs.
+            </dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="font-mono text-xs ink-accent tabular-nums">03 — Class A to SSS</dt>
+            <dd class="text-sm ink-secondary leading-snug">
+              Scored by how clearly and consistently your traits stand out.
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Optional Name Input -->
+        <div class="max-w-md space-y-2">
+          <label for="subject-name" class="block text-xs font-mono ink-secondary">
+            Your Name or Alias <span class="ink-muted">(optional)</span>
+          </label>
+          <input
+            type="text"
+            id="subject-name"
+            name="subject-name"
+            autocomplete="off"
+            placeholder="Leave blank for Anonymous"
+            maxlength="32"
+            class="specimen-input w-full py-2 text-base font-serif"
+          />
+        </div>
+
+        <!-- Single Primary Filled Button + Quiet Text Link (Hallmark anti-slop rule) -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onclick="startAssessment()"
+              class="btn-primary-ink px-6 py-3 font-sans font-medium text-sm inline-flex items-center gap-2.5 cursor-pointer"
+            >
+              <span>Begin 50-Question Assessment</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <!-- Demo entry point disabled for public release.
+                 The quickDemoFill() function and presets remain in the script;
+                 remove the hidden attribute below to switch it back on. -->
+            <button
+              type="button"
+              id="demo-button"
+              onclick="quickDemoFill()"
+              class="btn-ghost-rule text-xs font-mono cursor-pointer"
+              hidden
+            >
+              Run Instant Demo Result
+            </button>
+          </div>
+
+          <span class="text-xs font-mono ink-muted">
+            Keys: 1, 2, 3 • ← Back
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: DISTRACTION-FREE QUESTION SHEET                             -->
+    <!-- ===================================================================== -->
+    <section id="screen-quiz" class="hidden view-fade w-full space-y-5" aria-label="50-Question Assessment">
+      <!-- Thin 2px Archival Progress Rule -->
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between text-xs font-mono tabular-nums">
+          <span id="quiz-counter" class="ink-primary font-semibold">01 / 50</span>
+          <span id="quiz-axis-tag" class="ink-secondary">Social Energy</span>
+          <span id="quiz-pct" class="ink-muted">2%</span>
+        </div>
+        <div
+          class="w-full h-[2px] overflow-hidden"
+          style="background-color: var(--bar-track);"
+          role="progressbar"
+          aria-label="Assessment progress"
+          aria-valuemin="1"
+          aria-valuemax="50"
+          aria-valuenow="1"
+          id="quiz-progressbar"
+        >
+          <div
+            id="quiz-progress-fill"
+            class="h-full transition-all duration-200 ease-out"
+            style="width: 2%; background-color: var(--ink-accent);"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Specimen Prompt Sheet -->
+      <div id="question-card" class="specimen-sheet p-7 sm:p-11 space-y-8">
+        <div class="space-y-3 min-h-[120px] flex flex-col justify-center">
+          <div id="question-facet" class="text-xs font-mono ink-muted tabular-nums">
+            Item 01 — Social Recharge
+          </div>
+          <h2 id="question-text" aria-live="polite" aria-atomic="true" class="font-serif text-2xl sm:text-[28px] font-normal ink-primary leading-[1.35]">
+            Loading statement...
+          </h2>
+        </div>
+
+        <!-- 3 Tactile Response Rows -->
+        <div class="space-y-2.5" role="group" aria-label="Response options">
+          <button
+            type="button"
+            id="opt-agree"
+            aria-pressed="false"
+            onclick="handleOptionClick(1)"
+            class="response-row w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">1</span>
+              <div>
+                <div class="text-sm font-medium ink-primary">Agree</div>
+                <div class="text-xs ink-secondary">This sounds like me most of the time</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs ink-accent shrink-0" aria-hidden="true">+</span>
+          </button>
+
+          <button
+            type="button"
+            id="opt-neutral"
+            aria-pressed="false"
+            onclick="handleOptionClick(0)"
+            class="response-row w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">2</span>
+              <div>
+                <div class="text-sm font-medium ink-primary">Mild / Not Sure</div>
+                <div class="text-xs ink-secondary">I am somewhere in the middle or it depends</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs ink-muted shrink-0" aria-hidden="true">~</span>
+          </button>
+
+          <button
+            type="button"
+            id="opt-disagree"
+            aria-pressed="false"
+            onclick="handleOptionClick(-1)"
+            class="response-row w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">3</span>
+              <div>
+                <div class="text-sm font-medium ink-primary">Disagree</div>
+                <div class="text-xs ink-secondary">This does not sound like me</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs ink-muted shrink-0" aria-hidden="true">−</span>
+          </button>
+        </div>
+
+        <!-- Quiet Previous Link & Counter -->
+        <div class="pt-4 hairline-t flex items-center justify-between text-xs font-mono">
+          <button
+            type="button"
+            id="btn-prev"
+            onclick="goPrevQuestion()"
+            disabled
+            aria-label="Go to previous question"
+            class="btn-ghost-rule disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+          >
+            ← Previous
+          </button>
+
+          <span id="answered-status" class="ink-muted tabular-nums">0 of 50 answered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 3: PRINTED PSYCHOLOGICAL & ASTROLOGICAL DOSSIER                -->
+    <!-- ===================================================================== -->
+    <section id="screen-report" class="hidden view-fade w-full space-y-6" aria-label="Personality and Zodiac Dossier">
+      <!-- Top Dossier Action Bar: One Primary Filled Button + Quiet Secondary Actions -->
+      <div class="report-toolbar flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs font-mono ink-secondary">
+          <div class="print-only font-serif text-lg ink-primary mb-1">AetherType — Personality &amp; Zodiac Dossier</div>
+          Prepared for <strong id="rep-subject" class="ink-primary font-semibold">Anonymous</strong>
+        </div>
+        <div class="report-actions flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onclick="copyReportSummary()"
+            class="btn-primary-ink px-4 py-2 text-xs font-mono font-medium cursor-pointer"
+          >
+            Copy Summary
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="btn-ghost-rule text-xs font-mono cursor-pointer"
+          >
+            Print / Save PDF
+          </button>
+          <button
+            type="button"
+            onclick="resetToHome()"
+            class="btn-ghost-rule text-xs font-mono cursor-pointer"
+          >
+            Retake Test
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN ARCHIVAL DOSSIER SHEET -->
+      <article class="specimen-sheet">
+        <!-- 1. HEADER SPECIMEN BAND: 16-TYPE + INFERRED ZODIAC + CLASS STAMP -->
+        <div class="report-head p-6 sm:p-9 strong-rule-b grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Personality Type & Title (5 cols) -->
+          <div class="md:col-span-5 space-y-2 md:pr-5 md:hairline-r">
+            <div class="text-xs font-mono ink-muted">Personality Type</div>
+            <div class="flex items-baseline gap-3">
+              <span id="rep-mbti" class="font-mono text-4xl font-bold tracking-tight ink-primary">INTJ</span>
+              <span id="rep-group" class="text-xs font-mono ink-accent">Analyst</span>
+            </div>
+            <h2 id="rep-title" class="font-serif text-2xl font-medium ink-primary leading-snug">
+              The Strategic Architect
+            </h2>
+            <p id="rep-tagline" class="text-xs ink-secondary leading-relaxed">
+              Independent planner who spots patterns early and builds clear long-term systems.
+            </p>
+          </div>
+
+          <!-- Answer-Inferred Zodiac Sign (4 cols) -->
+          <div class="md:col-span-4 space-y-2 md:px-2">
+            <div class="text-xs font-mono ink-muted">Guessed Zodiac Sign</div>
+            <div class="flex items-center gap-2.5">
+              <span id="rep-zodiac-svg" class="w-7 h-7 index-tag ink-accent flex items-center justify-center shrink-0" aria-hidden="true">
+                <!-- Custom 16x16 SVG Zodiac Glyph -->
+              </span>
+              <span id="rep-zodiac-name" class="font-serif text-2xl sm:text-[28px] font-medium ink-primary">Scorpio</span>
+            </div>
+            <div class="text-xs font-mono ink-accent tabular-nums">
+              <span id="rep-zodiac-confidence">86% match</span> • <span id="rep-zodiac-element">Water sign</span>
+            </div>
+            <div class="text-xs ink-secondary tabular-nums">
+              Second closest: <span id="rep-zodiac-runnerup" class="ink-primary font-medium">Capricorn (78%)</span>
+            </div>
+          </div>
+
+          <!-- Class A to SSS Rank Stamp (3 cols) -->
+          <div class="md:col-span-3 flex md:justify-end">
+            <div id="rep-tier-card" class="stamp-S w-full md:w-auto min-w-[148px] px-4 py-3.5 rounded-[3px] text-center space-y-1">
+              <div class="text-[11px] font-mono tracking-wider opacity-85">CLASS RANK</div>
+              <div id="rep-tier-rank" class="font-mono text-4xl font-bold tracking-tight tabular-nums">S</div>
+              <div id="rep-tier-label" class="font-serif text-sm font-medium">Clear &amp; Distinct</div>
+              <div class="pt-1.5 mt-1 border-t text-[11px] font-mono tabular-nums" style="border-top-color: color-mix(in srgb, currentColor 25%, transparent);">
+                Score <span id="rep-composite-score">84</span>/100
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. WHO YOU ARE IN SIMPLE TERMS -->
+        <div class="report-summary p-6 sm:p-9 hairline-b space-y-3">
+          <h3 class="font-serif text-xl font-medium ink-primary">
+            Who You Are in Simple Terms
+          </h3>
+          <p id="rep-summary" class="text-[15px] ink-secondary leading-relaxed">
+            Plain-English portrait...
+          </p>
+        </div>
+
+        <!-- 3. YOUR 4 CORE TRAITS (HORIZONTAL HAIRLINE BARS + PLAIN EXPLANATIONS) -->
+        <div class="report-traits p-6 sm:p-9 hairline-b space-y-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-serif text-xl font-medium ink-primary">
+              Your 4 Core Traits
+            </h3>
+            <span class="text-xs font-mono ink-muted">Based on your 50 answers</span>
+          </div>
+
+          <div id="rep-axes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- 4. WHY WE GUESSED THIS ZODIAC SIGN & WHY YOU EARNED THIS CLASS RANK -->
+        <div class="report-why grid grid-cols-1 md:grid-cols-2 hairline-b">
+          <div class="p-6 sm:p-9 space-y-3 md:hairline-r hairline-b md:border-b-0">
+            <h3 class="font-serif text-xl font-medium ink-primary">
+              Why We Guessed <span id="rep-why-zodiac-title">Scorpio</span>
+            </h3>
+            <p id="rep-why-zodiac-text" class="text-sm ink-secondary leading-relaxed">
+              Plain explanation of zodiac guess...
+            </p>
+            <p id="rep-synthesis-text" class="text-sm ink-primary leading-relaxed pt-1">
+              How personality and zodiac blend...
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-9 space-y-3">
+            <h3 class="font-serif text-xl font-medium ink-primary">
+              Why You Earned Class <span id="rep-why-rank-title">S</span>
+            </h3>
+            <p id="rep-tier-desc" class="text-sm ink-secondary leading-relaxed">
+              Plain explanation of Class rank...
+            </p>
+            <div class="pt-2 space-y-1.5 text-xs font-mono ink-secondary tabular-nums">
+              <div class="flex justify-between py-1 hairline-b">
+                <span>Clear, decisive answers</span>
+                <strong id="rep-clarity-val" class="ink-primary">64 / 75 pts</strong>
+              </div>
+              <div class="flex justify-between py-1">
+                <span>Consistent zodiac pattern</span>
+                <strong id="rep-coherence-val" class="ink-primary">20 / 25 pts</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. PRACTICAL TAKEAWAYS: STRENGTHS, WATCH-OUTS & BEST-FIT ENVIRONMENTS -->
+        <div class="report-practicals grid grid-cols-1 md:grid-cols-3">
+          <div class="p-6 sm:p-8 space-y-3 md:hairline-r hairline-b md:border-b-0">
+            <h3 class="font-serif text-lg font-medium ink-primary">
+              Your Natural Strengths
+            </h3>
+            <ul id="rep-strengths" class="space-y-2.5 text-sm ink-secondary leading-snug"></ul>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-3 md:hairline-r hairline-b md:border-b-0">
+            <h3 class="font-serif text-lg font-medium ink-primary">
+              Things to Watch Out For
+            </h3>
+            <ul id="rep-blindspots" class="space-y-2.5 text-sm ink-secondary leading-snug"></ul>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-3">
+            <h3 class="font-serif text-lg font-medium ink-primary">
+              Best-Fit Roles &amp; Spaces
+            </h3>
+            <ul id="rep-environments" class="space-y-2.5 text-sm ink-secondary leading-snug"></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Transparent Research Note -->
+      <p class="text-xs ink-muted leading-relaxed">
+        Note on accuracy: Your 4-letter personality breakdown uses established Jungian and Big Five trait psychology. Because birth dates do not scientifically determine personality, your zodiac sign and Class A–SSS rank are inferred purely from the behavioral habits you selected across these 50 statements.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Minimal Archival Colophon Footer -->
+  <footer class="w-full hairline-t py-5 mt-10 no-print">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-2 text-xs ink-muted">
+      <span class="font-serif italic">AetherType Archival Specimen</span>
+      <span class="font-mono">Developed by <strong class="ink-primary font-medium">Harvy Jay (eugene)</strong></span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT ENGINE: THEME + 50 ITEMS + ZODIAC INFERENCE + CLASS A-SSS    -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. THEME MANAGEMENT (DEFAULT LIGHT ARCHIVAL PAPER <-> OFF-BLACK DARK)
+    // -------------------------------------------------------------------------
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      const label = document.getElementById('theme-toggle-label');
+      const icon = document.getElementById('theme-toggle-icon');
+
+      if (mode === 'dark') {
+        root.classList.add('dark');
+        if (label) label.textContent = 'Light Paper';
+        if (icon) {
+          icon.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/><path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>';
+        }
+      } else {
+        root.classList.remove('dark');
+        if (label) label.textContent = 'Off-Black';
+        if (icon) {
+          icon.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>';
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. CUSTOM MINIMALIST 16x16 SVG ZODIAC GLYPHS
+    // -------------------------------------------------------------------------
+    const ZODIAC_SVGS = {
+      aries: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M8 14V8C8 5 6.5 2.5 4.4 2.5C2.9 2.5 2 3.6 2.3 4.9M8 8C8 5 9.5 2.5 11.6 2.5C13.1 2.5 14 3.6 13.7 4.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      taurus: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="10" r="3.8" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 2.5C3.5 4.8 5.4 6.2 8 6.2C10.6 6.2 12.5 4.8 12.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      gemini: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 2.5C6.2 3.6 9.8 3.6 13 2.5M3 13.5C6.2 12.4 9.8 12.4 13 13.5M6 3.3V12.7M10 3.3V12.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      cancer: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="6" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 4C8 2.5 12 4 13.5 7M11.5 12C8 13.5 4 12 2.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      leo: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 9.5C6 6 7.5 2.5 10.2 2.5C12.2 2.5 13 4.2 12 6.8L10.8 10C10.2 11.8 11 13.5 13 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      virgo: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 4.5V11.5M2.5 6C2.5 4.5 4.5 4.5 4.5 6V11.5M4.5 6C4.5 4.5 6.8 4.5 6.8 6V11.5M6.8 6C6.8 4.5 9.2 4.5 9.2 6V11.5C9.2 13 10.8 13.8 12.5 12.5M9.2 7.5C11.2 6.2 13.5 7.5 12.2 10.2L9.5 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
+      libra: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 12.5H13.5M2.5 9.5H5.5C5.2 8.9 5 8.2 5 7.5C5 5.8 6.3 4.5 8 4.5C9.7 4.5 11 5.8 11 7.5C11 8.2 10.8 8.9 10.5 9.5H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      scorpio: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 4.5V11.5M2.5 6C2.5 4.5 5 4.5 5 6V11.5M5 6C5 4.5 7.5 4.5 7.5 6V11.5C7.5 13 9 13.5 10.5 12.5L13.5 10M11.5 9.8H13.7V12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      sagittarius: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M8.5 3H13V7.5M4.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      capricorn: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 5.5L5 3V11.5M5 6.5C5 4.8 7.5 4.8 7.5 6.5V12.5C7.5 14 9.5 14.5 11 13.5C12.8 12.3 13.5 10 12 8.8C10.6 7.7 8.8 8.8 9.2 10.5C9.5 12 11.5 12.5 13.5 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      aquarius: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2 6L4.5 4L7 6L9.5 4L12 6L14 4.5M2 11L4.5 9L7 11L9.5 9L12 11L14 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      pisces: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M4 2.5C6.2 5.5 6.2 10.5 4 13.5M12 2.5C9.8 5.5 9.8 10.5 12 13.5M2.5 8H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+    };
+
+    // -------------------------------------------------------------------------
+    // 3. 12 ZODIAC ARCHETYPES IN PLAIN, EASY-TO-UNDERSTAND LANGUAGE
+    // -------------------------------------------------------------------------
+    const ZODIAC_DATA = {
+      aries: {
+        name: 'Aries', element: 'Fire',
+        clues: 'direct honesty, quick decision-making, competitive energy, and a strong bias toward taking action',
+        whyText: 'Across the 50 questions, you repeatedly favored fast action, straightforward honesty, and tackling challenges head-on instead of hesitating.'
+      },
+      taurus: {
+        name: 'Taurus', element: 'Earth',
+        clues: 'steady patience, practical common sense, calm reliability, and finishing what you start',
+        whyText: 'Your answers leaned heavily toward real-world practicality, steady pacing, and sticking with proven routines rather than chasing sudden changes.'
+      },
+      gemini: {
+        name: 'Gemini', element: 'Air',
+        clues: 'quick curiosity, lively conversation, mental flexibility, and juggling multiple ideas at once',
+        whyText: 'You consistently picked options showing curiosity, quick thinking, and enjoyment of exploring several ideas or conversations in parallel.'
+      },
+      cancer: {
+        name: 'Cancer', element: 'Water',
+        clues: 'deep loyalty to close friends, emotional awareness, thoughtfulness, and protecting people you care about',
+        whyText: 'Your choices showed strong emotional sensitivity, preference for a tight circle of trusted people, and care for how decisions affect others.'
+      },
+      leo: {
+        name: 'Leo', element: 'Fire',
+        clues: 'warm confidence, expressive energy, standing by personal values, and natural leadership in groups',
+        whyText: 'You stood out for expressive warmth, clear personal convictions, and feeling comfortable stepping forward in social or team settings.'
+      },
+      virgo: {
+        name: 'Virgo', element: 'Earth',
+        clues: 'attention to detail, organized planning, practical problem-solving, and high personal standards',
+        whyText: 'Your answers pointed strongly toward careful organization, noticing small details others miss, and fixing problems step by step.'
+      },
+      libra: {
+        name: 'Libra', element: 'Air',
+        clues: 'fairness, tactful communication, weighing every side before judging, and keeping peace in groups',
+        whyText: 'You repeatedly chose diplomatic feedback, balanced thinking, and keeping harmony between people when tension comes up.'
+      },
+      scorpio: {
+        name: 'Scorpio', element: 'Water',
+        clues: 'intense focus, reading between the lines, selective trust, and digging for the deeper truth',
+        whyText: 'Your answers revealed deep concentration, a habit of looking beneath the surface of what people say, and strong loyalty to a small inner circle.'
+      },
+      sagittarius: {
+        name: 'Sagittarius', element: 'Fire',
+        clues: 'love of freedom, big-picture curiosity, candid honesty, and dislike of rigid rules',
+        whyText: 'You strongly favored open-ended exploration, candid truth-telling, and freedom to follow curiosity over strict schedules.'
+      },
+      capricorn: {
+        name: 'Capricorn', element: 'Earth',
+        clues: 'self-discipline, long-term planning, calm objectivity, and getting work done ahead of time',
+        whyText: 'Your responses emphasized responsibility, structured planning, calm logic under pressure, and finishing tasks well before deadlines.'
+      },
+      aquarius: {
+        name: 'Aquarius', element: 'Air',
+        clues: 'independent thinking, questioning tradition, future-focused ideas, and calm objectivity',
+        whyText: 'You consistently favored original ideas, reinventing old systems, and stepping back to look at problems with cool, independent logic.'
+      },
+      pisces: {
+        name: 'Pisces', element: 'Water',
+        clues: 'vivid imagination, deep empathy, reading subtle moods, and creative flexibility',
+        whyText: 'Your answers reflected rich imagination, natural empathy for what others are feeling, and an intuitive, go-with-the-flow mindset.'
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 4. 50 RESEARCH-BACKED STATEMENTS + ZODIAC AFFINITY WEIGHTS
+    // -------------------------------------------------------------------------
+    const QUESTIONS = [
+      // --- AXIS 1: EXTRAVERSION (E) vs INTROVERSION (I) [13 Items] ---
+      { id: 1, axis: 'EI', pole: 'E', weight: 1.15, facet: 'Social Recharge',
+        text: 'After a demanding week, lively conversations and social gatherings recharge me faster than solitary downtime.',
+        agreeZodiac: { leo: 2.2, sagittarius: 2.0, gemini: 1.8, libra: 1.5 },
+        disagreeZodiac: { scorpio: 2.0, cancer: 1.8, virgo: 1.6, pisces: 1.6 } },
+      { id: 2, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Thinking Before Speaking',
+        text: 'I prefer to thoroughly organize my thoughts in my head before speaking up in a group.',
+        agreeZodiac: { capricorn: 1.9, virgo: 1.8, scorpio: 1.8, aquarius: 1.5 },
+        disagreeZodiac: { aries: 2.0, gemini: 1.9, leo: 1.7 } },
+      { id: 3, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Breaking the Ice',
+        text: 'In a room full of strangers, I naturally introduce myself and start conversations.',
+        agreeZodiac: { libra: 2.2, leo: 2.0, aries: 1.8, gemini: 1.7 },
+        disagreeZodiac: { cancer: 1.9, taurus: 1.8, scorpio: 1.7 } },
+      { id: 4, axis: 'EI', pole: 'I', weight: 1.15, facet: 'Social Battery',
+        text: 'Long stretches of socializing drain my energy, even when I genuinely like the people around me.',
+        agreeZodiac: { pisces: 2.1, cancer: 1.9, taurus: 1.7, virgo: 1.6 },
+        disagreeZodiac: { leo: 2.1, sagittarius: 1.9, libra: 1.6 } },
+      { id: 5, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Talking Ideas Out',
+        text: 'Talking an idea out loud with someone helps me figure it out faster than thinking alone.',
+        agreeZodiac: { gemini: 2.3, libra: 1.8, aries: 1.6 },
+        disagreeZodiac: { scorpio: 1.9, aquarius: 1.8, capricorn: 1.7 } },
+      { id: 6, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Close Circle',
+        text: 'I would rather have two or three deeply trusted friends than a huge circle of casual acquaintances.',
+        agreeZodiac: { scorpio: 2.4, cancer: 2.1, taurus: 1.9 },
+        disagreeZodiac: { gemini: 2.0, sagittarius: 1.9, libra: 1.8 } },
+      { id: 7, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Open Expressiveness',
+        text: 'People rarely have to guess what I am feeling because I naturally show my excitement and reactions.',
+        agreeZodiac: { aries: 2.2, leo: 2.2, sagittarius: 1.8 },
+        disagreeZodiac: { scorpio: 2.2, capricorn: 1.9, aquarius: 1.6 } },
+      { id: 8, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Quiet Focus',
+        text: 'I do my best thinking when I have uninterrupted quiet time to myself.',
+        agreeZodiac: { aquarius: 2.0, virgo: 1.9, capricorn: 1.8, pisces: 1.7 },
+        disagreeZodiac: { gemini: 1.9, leo: 1.8, libra: 1.6 } },
+      { id: 9, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Group Energy',
+        text: 'Fast-paced group brainstorming energizes me and brings out my sharpest ideas.',
+        agreeZodiac: { gemini: 2.2, aries: 1.9, sagittarius: 1.8, leo: 1.6 },
+        disagreeZodiac: { taurus: 1.9, virgo: 1.8, cancer: 1.6 } },
+      { id: 10, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Measured Replies',
+        text: 'When asked an important question, I prefer to pause and think carefully rather than answer right away.',
+        agreeZodiac: { libra: 1.9, virgo: 1.8, capricorn: 1.8, pisces: 1.6 },
+        disagreeZodiac: { aries: 2.3, sagittarius: 1.8, gemini: 1.6 } },
+      { id: 11, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Weekend Pace',
+        text: 'I feel restless if I spend an entire weekend at home without going out or seeing people.',
+        agreeZodiac: { sagittarius: 2.2, leo: 1.9, gemini: 1.9, aries: 1.7 },
+        disagreeZodiac: { taurus: 2.1, cancer: 1.9, pisces: 1.8, scorpio: 1.6 } },
+      { id: 12, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Observing First',
+        text: 'In larger meetings, I tend to watch and listen quietly until I have a solid point to make.',
+        agreeZodiac: { scorpio: 2.2, capricorn: 2.0, aquarius: 1.7 },
+        disagreeZodiac: { leo: 2.0, aries: 1.9, gemini: 1.7 } },
+      { id: 13, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Lively Environments',
+        text: 'I enjoy being right in the middle of busy events where lots of conversations are happening at once.',
+        agreeZodiac: { leo: 2.3, gemini: 2.1, libra: 1.8 },
+        disagreeZodiac: { cancer: 2.0, virgo: 1.8, taurus: 1.8 } },
+
+      // --- AXIS 2: INTUITION (N) vs SENSING (S) [13 Items] ---
+      { id: 14, axis: 'NS', pole: 'N', weight: 1.15, facet: 'Big-Picture Patterns',
+        text: 'I am more interested in hidden patterns and future possibilities than in immediate everyday facts.',
+        agreeZodiac: { aquarius: 2.3, pisces: 2.0, sagittarius: 1.8, scorpio: 1.6 },
+        disagreeZodiac: { taurus: 2.2, virgo: 2.1, capricorn: 1.8 } },
+      { id: 15, axis: 'NS', pole: 'S', weight: 1.15, facet: 'Proven Facts',
+        text: 'I trust hands-on experience and hard facts far more than abstract theories or hunches.',
+        agreeZodiac: { taurus: 2.3, virgo: 2.2, capricorn: 2.0 },
+        disagreeZodiac: { aquarius: 2.1, pisces: 2.1, sagittarius: 1.8 } },
+      { id: 16, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Metaphors & Symbols',
+        text: 'I often use metaphors, stories, or comparisons when explaining an idea to someone.',
+        agreeZodiac: { pisces: 2.4, sagittarius: 2.0, gemini: 1.8, aquarius: 1.6 },
+        disagreeZodiac: { virgo: 2.0, capricorn: 1.9, taurus: 1.8 } },
+      { id: 17, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Noticing Details',
+        text: 'I quickly spot small changes in a room, someone’s appearance, or how something is put together.',
+        agreeZodiac: { virgo: 2.4, taurus: 2.1, cancer: 1.7 },
+        disagreeZodiac: { sagittarius: 1.9, aquarius: 1.8, pisces: 1.7 } },
+      { id: 18, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Looking Ahead',
+        text: 'My mind spends more time imagining where things could be five years from now than focusing on today’s errands.',
+        agreeZodiac: { aquarius: 2.4, sagittarius: 2.1, capricorn: 1.5 },
+        disagreeZodiac: { taurus: 2.2, cancer: 1.8, virgo: 1.7 } },
+      { id: 19, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Step-by-Step Learning',
+        text: 'When learning something new, I prefer clear step-by-step instructions with real examples.',
+        agreeZodiac: { virgo: 2.2, capricorn: 2.0, taurus: 1.9 },
+        disagreeZodiac: { aquarius: 2.1, gemini: 1.9, sagittarius: 1.8 } },
+      { id: 20, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Fresh Approaches',
+        text: 'Inventing a brand-new way to do something excites me more than following a traditional method.',
+        agreeZodiac: { aquarius: 2.5, aries: 2.0, sagittarius: 1.8 },
+        disagreeZodiac: { taurus: 2.4, cancer: 2.0, capricorn: 1.8 } },
+      { id: 21, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Practical Results',
+        text: 'I judge an idea mainly by whether it actually works in real life right now.',
+        agreeZodiac: { capricorn: 2.2, taurus: 2.1, virgo: 2.0 },
+        disagreeZodiac: { pisces: 2.1, aquarius: 1.9, sagittarius: 1.7 } },
+      { id: 22, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Reading Between Lines',
+        text: 'I naturally look for the hidden meaning behind what people say rather than taking words at face value.',
+        agreeZodiac: { scorpio: 2.5, pisces: 2.0, cancer: 1.8 },
+        disagreeZodiac: { aries: 1.9, taurus: 1.8, sagittarius: 1.6 } },
+      { id: 23, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Hands-On Focus',
+        text: 'I feel most satisfied when working on practical, tangible tasks where I can see clear progress.',
+        agreeZodiac: { taurus: 2.3, virgo: 2.0, capricorn: 1.9, aries: 1.6 },
+        disagreeZodiac: { pisces: 2.2, aquarius: 1.9, gemini: 1.6 } },
+      { id: 24, axis: 'NS', pole: 'N', weight: 1.0, facet: 'What-If Thinking',
+        text: 'One interesting idea often sparks a whole chain of "what if" scenarios in my imagination.',
+        agreeZodiac: { gemini: 2.2, pisces: 2.2, aquarius: 2.0, sagittarius: 1.8 },
+        disagreeZodiac: { taurus: 2.1, capricorn: 1.9, virgo: 1.7 } },
+      { id: 25, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Accurate Recall',
+        text: 'When telling a story about something that happened, I naturally remember exact facts, numbers, and order of events.',
+        agreeZodiac: { virgo: 2.4, capricorn: 2.0, gemini: 1.5 },
+        disagreeZodiac: { pisces: 2.3, sagittarius: 1.9, leo: 1.6 } },
+      { id: 26, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Deep Questions',
+        text: 'I enjoy talking about big life or philosophical questions even if there is no immediate practical answer.',
+        agreeZodiac: { sagittarius: 2.4, aquarius: 2.2, gemini: 1.8, pisces: 1.6 },
+        disagreeZodiac: { taurus: 2.1, capricorn: 1.9, virgo: 1.8 } },
+
+      // --- AXIS 3: THINKING (T) vs FEELING (F) [12 Items] ---
+      { id: 27, axis: 'TF', pole: 'T', weight: 1.15, facet: 'Logic Over Harmony',
+        text: 'When making a hard decision, I put objective logic first—even if it might upset someone.',
+        agreeZodiac: { aquarius: 2.2, capricorn: 2.1, virgo: 1.8, scorpio: 1.7 },
+        disagreeZodiac: { libra: 2.3, cancer: 2.2, pisces: 2.0 } },
+      { id: 28, axis: 'TF', pole: 'F', weight: 1.15, facet: 'People Impact First',
+        text: 'Before making a choice, I naturally think about how it will make everyone involved feel.',
+        agreeZodiac: { cancer: 2.4, pisces: 2.2, libra: 2.1 },
+        disagreeZodiac: { aquarius: 2.1, capricorn: 2.0, aries: 1.8 } },
+      { id: 29, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Stepping Back',
+        text: 'I can easily set emotions aside to judge whether an argument actually makes logical sense.',
+        agreeZodiac: { aquarius: 2.4, virgo: 2.0, capricorn: 1.9, gemini: 1.6 },
+        disagreeZodiac: { cancer: 2.2, pisces: 2.0, leo: 1.7 } },
+      { id: 30, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Sensing the Room',
+        text: 'I pick up right away when the mood in a room turns tense, and I want to smooth things over.',
+        agreeZodiac: { libra: 2.4, cancer: 2.2, pisces: 2.0, leo: 1.5 },
+        disagreeZodiac: { aquarius: 2.2, capricorn: 1.9, scorpio: 1.6 } },
+      { id: 31, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Direct Honesty',
+        text: 'I believe straightforward honesty is more respectful than sugarcoating feedback to spare someone’s feelings.',
+        agreeZodiac: { aries: 2.4, sagittarius: 2.2, capricorn: 1.8, scorpio: 1.7 },
+        disagreeZodiac: { libra: 2.3, pisces: 2.1, cancer: 1.9 } },
+      { id: 32, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Gentle Feedback',
+        text: 'When giving criticism, I wrap it in encouragement so the other person feels supported and respected.',
+        agreeZodiac: { libra: 2.4, leo: 1.9, cancer: 1.9, pisces: 1.8 },
+        disagreeZodiac: { aries: 2.2, aquarius: 1.9, capricorn: 1.7 } },
+      { id: 33, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Consistent Rules',
+        text: 'Being fair means applying the exact same rules to everyone without making personal exceptions.',
+        agreeZodiac: { capricorn: 2.3, aquarius: 2.0, virgo: 1.9, libra: 1.5 },
+        disagreeZodiac: { pisces: 2.2, cancer: 2.1, leo: 1.6 } },
+      { id: 34, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Individual Context',
+        text: 'Being fair means looking at each person’s unique situation and feelings before judging.',
+        agreeZodiac: { pisces: 2.4, cancer: 2.2, libra: 1.9 },
+        disagreeZodiac: { capricorn: 2.1, virgo: 1.9, aries: 1.7 } },
+      { id: 35, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Fixing the Problem',
+        text: 'When a friend tells me about a problem, my first instinct is to find the cause and suggest practical solutions.',
+        agreeZodiac: { virgo: 2.4, capricorn: 2.0, aquarius: 1.9, aries: 1.6 },
+        disagreeZodiac: { cancer: 2.2, pisces: 2.2, libra: 1.7 } },
+      { id: 36, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Listening First',
+        text: 'When a friend is upset, my first priority is to listen and comfort them before offering advice.',
+        agreeZodiac: { cancer: 2.4, pisces: 2.3, libra: 1.9, leo: 1.6 },
+        disagreeZodiac: { virgo: 2.1, capricorn: 2.0, aquarius: 1.8 } },
+      { id: 37, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Friendly Debate',
+        text: 'I enjoy a sharp debate about ideas and rarely take strong disagreement personally.',
+        agreeZodiac: { gemini: 2.2, aquarius: 2.2, aries: 1.9, sagittarius: 1.8 },
+        disagreeZodiac: { cancer: 2.3, pisces: 2.0, taurus: 1.7 } },
+      { id: 38, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Heart-Led Choices',
+        text: 'My biggest life decisions are guided mostly by my personal values and what feels meaningful in my heart.',
+        agreeZodiac: { leo: 2.2, scorpio: 2.0, pisces: 2.0, cancer: 1.9 },
+        disagreeZodiac: { capricorn: 2.0, virgo: 1.9, aquarius: 1.7 } },
+
+      // --- AXIS 4: JUDGING (J) vs PERCEIVING (P) [12 Items] ---
+      { id: 39, axis: 'JP', pole: 'J', weight: 1.15, facet: 'Settled Plans',
+        text: 'I feel noticeably calmer and clearer once a plan is decided and locked into my calendar.',
+        agreeZodiac: { capricorn: 2.4, virgo: 2.1, taurus: 2.0, scorpio: 1.7 },
+        disagreeZodiac: { sagittarius: 2.3, gemini: 2.2, pisces: 1.9 } },
+      { id: 40, axis: 'JP', pole: 'P', weight: 1.15, facet: 'Keeping Options Open',
+        text: 'I like keeping my options open as long as possible in case a better opportunity pops up.',
+        agreeZodiac: { gemini: 2.4, sagittarius: 2.3, pisces: 2.0, aquarius: 1.7 },
+        disagreeZodiac: { capricorn: 2.3, taurus: 2.2, virgo: 2.0 } },
+      { id: 41, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Lists & Schedules',
+        text: 'I do my best work when I have a clear schedule, a prioritized to-do list, and set milestones.',
+        agreeZodiac: { virgo: 2.5, capricorn: 2.4, taurus: 1.8 },
+        disagreeZodiac: { pisces: 2.3, sagittarius: 2.2, gemini: 1.9 } },
+      { id: 42, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Flexible Flow',
+        text: 'Strict schedules feel stifling to me; I work best when I can follow bursts of energy and curiosity.',
+        agreeZodiac: { sagittarius: 2.4, aquarius: 2.1, pisces: 2.0, gemini: 1.9 },
+        disagreeZodiac: { capricorn: 2.4, virgo: 2.3, taurus: 1.9 } },
+      { id: 43, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Finishing Early',
+        text: 'I prefer finishing important work well ahead of the deadline rather than rushing at the end.',
+        agreeZodiac: { capricorn: 2.4, virgo: 2.3, cancer: 1.7 },
+        disagreeZodiac: { gemini: 2.1, sagittarius: 2.0, aries: 1.8 } },
+      { id: 44, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Last-Minute Spark',
+        text: 'A close deadline actually sharpens my focus and gives me a burst of creative energy.',
+        agreeZodiac: { aries: 2.2, gemini: 2.1, sagittarius: 1.9, aquarius: 1.7 },
+        disagreeZodiac: { virgo: 2.3, capricorn: 2.2, taurus: 1.9 } },
+      { id: 45, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Tidy Space',
+        text: 'Having an organized workspace and predictable daily routines helps keep my mind clear.',
+        agreeZodiac: { virgo: 2.5, taurus: 2.2, capricorn: 2.0 },
+        disagreeZodiac: { sagittarius: 2.1, pisces: 2.0, aquarius: 1.9 } },
+      { id: 46, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Spontaneous Detours',
+        text: 'On trips or projects, I enjoy discovering unexpected detours more than sticking to a strict itinerary.',
+        agreeZodiac: { sagittarius: 2.5, gemini: 2.1, pisces: 2.0, aries: 1.7 },
+        disagreeZodiac: { virgo: 2.3, capricorn: 2.2, taurus: 2.0 } },
+      { id: 47, axis: 'JP', pole: 'J', weight: 1.0, facet: 'One Task at a Time',
+        text: 'I strongly prefer finishing one project completely before starting another.',
+        agreeZodiac: { taurus: 2.3, capricorn: 2.2, scorpio: 2.0, virgo: 1.9 },
+        disagreeZodiac: { gemini: 2.4, sagittarius: 2.1, aquarius: 1.8 } },
+      { id: 48, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Juggling Projects',
+        text: 'I enjoy having several projects going at once and jumping between them whenever inspiration hits.',
+        agreeZodiac: { gemini: 2.5, aquarius: 2.1, sagittarius: 1.9, leo: 1.6 },
+        disagreeZodiac: { taurus: 2.3, scorpio: 2.0, capricorn: 2.0 } },
+      { id: 49, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Reliable Commitments',
+        text: 'Last-minute changes to agreed plans frustrate me because I have already mentally prepared for them.',
+        agreeZodiac: { taurus: 2.4, virgo: 2.1, capricorn: 2.0, cancer: 1.8 },
+        disagreeZodiac: { gemini: 2.2, sagittarius: 2.2, aries: 1.9 } },
+      { id: 50, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Flexible Rules',
+        text: 'I treat most rules and deadlines as flexible guidelines rather than unbreakable walls.',
+        agreeZodiac: { aquarius: 2.4, sagittarius: 2.3, pisces: 2.0, aries: 1.8 },
+        disagreeZodiac: { capricorn: 2.5, virgo: 2.3, taurus: 2.0 } }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 5. ALL 16 PERSONALITY PROFILES IN WARM, EVERYDAY LANGUAGE
+    // -------------------------------------------------------------------------
+    const MBTI_PROFILES = {
+      INTJ: {
+        title: 'The Strategic Architect', group: 'Analyst',
+        tagline: 'Independent planner who spots patterns early and builds clear long-term systems.',
+        summary: 'You are a quiet, forward-looking planner who likes to understand how everything fits together. Rather than following the crowd, you trust your own research, spot flaws in sloppy systems, and map out step-by-step ways to turn big ideas into reality.',
+        strengths: ['Seeing the big picture years ahead of others', 'Thinking independently without needing constant approval', 'Turning complex problems into clean, workable plans'],
+        blindSpots: ['Getting frustrated when others move slowly or repeat mistakes', 'Forgetting to share warm encouragement out loud', 'Over-analyzing people instead of asking how they feel'],
+        environments: ['Strategy, systems design, or long-range planning', 'Quiet, autonomous roles with high trust', 'Solving tough puzzles where logic matters most']
+      },
+      INTP: {
+        title: 'The Precision Logician', group: 'Analyst',
+        tagline: 'Curious thinker who loves taking ideas apart to see how they truly work.',
+        summary: 'You have an endlessly curious mind that loves figuring out the root cause behind everything. You value honesty, clear logic, and original thinking, and you feel most alive when exploring fascinating theories or solving tricky puzzles on your own terms.',
+        strengths: ['Spotting logical gaps that almost everyone else misses', 'Coming up with original, out-of-the-box explanations', 'Staying calm and objective during complicated debates'],
+        blindSpots: ['Spending so long researching that you delay finishing', 'Putting off routine paperwork or daily chores', 'Missing subtle emotional cues in conversations'],
+        environments: ['Research, engineering, analysis, or writing', 'Flexible schedules with room to explore ideas', 'Teams that reward smart questions over office politics']
+      },
+      ENTJ: {
+        title: 'The Sovereign Commander', group: 'Analyst',
+        tagline: 'Decisive organizer who turns bold visions into real-world results.',
+        summary: 'You are a natural organizer and leader who sees what needs to happen and steps up to make it real. You enjoy ambitious goals, clear accountability, and moving fast—and people often look to you when a group needs direction and momentum.',
+        strengths: ['Making tough decisions quickly and confidently', 'Organizing people and resources toward big goals', 'Staying strong and focused during high-pressure moments'],
+        blindSpots: ['Pushing teammates too hard without checking their energy', 'Growing impatient with slow, emotional discussions', 'Finding it hard to truly relax and switch off work mode'],
+        environments: ['Leadership, entrepreneurship, or operations', 'Fast-moving projects with clear measurable wins', 'Roles where you have authority to fix broken processes']
+      },
+      ENTP: {
+        title: 'The Catalyst Innovator', group: 'Analyst',
+        tagline: 'Quick-witted idea generator who loves testing boundaries and sparking debate.',
+        summary: 'You are energetic, clever, and endlessly inventive. You love questioning old habits, tossing around fresh ideas, and debating different angles just to see what holds up—bringing spark and momentum wherever things have grown stale.',
+        strengths: ['Generating creative solutions in seconds', 'Seeing opportunities where others only see roadblocks', 'Persuading people through sharp humor and logic'],
+        blindSpots: ['Losing interest once an exciting idea becomes routine work', 'Arguing the opposite side just for fun at sensitive moments', 'Starting too many projects at once'],
+        environments: ['Brainstorming, startups, consulting, or creative direction', 'Dynamic spaces where no two days look the same', 'Collaborative teams that enjoy lively debate']
+      },
+      INFJ: {
+        title: 'The Insightful Oracle', group: 'Diplomat',
+        tagline: 'Thoughtful listener who reads people deeply and cares about meaningful purpose.',
+        summary: 'You combine quiet intuition with genuine care for people. You often sense what someone is really feeling before they say a word, and you are driven by a desire to make a lasting, positive difference in the lives around you.',
+        strengths: ['Understanding people’s true motives and unspoken feelings', 'Connecting deep idealism with thoughtful planning', 'Offering calm, insightful advice when friends feel lost'],
+        blindSpots: ['Taking on other people’s stress until you feel drained', 'Holding yourself to impossibly high standards', 'Quietly pulling away when your core values are crossed'],
+        environments: ['Counseling, writing, teaching, or human-centered design', 'Purpose-driven work with depth and integrity', 'Calm spaces with meaningful one-on-one connection']
+      },
+      INFP: {
+        title: 'The Idealistic Alchemist', group: 'Diplomat',
+        tagline: 'Creative, heart-led individual guided by authenticity and deep personal values.',
+        summary: 'You live by a strong inner compass of what feels right, true, and meaningful. You have a vivid imagination, deep empathy for underdogs, and a gift for expressing complex emotions through words, art, or thoughtful kindness.',
+        strengths: ['Staying true to your values even under pressure', 'Deep empathy and non-judgmental listening', 'Rich creative imagination and personal expression'],
+        blindSpots: ['Taking harsh criticism deeply to heart', 'Putting off boring, repetitive tasks until the last minute', 'Idealizing how things could be instead of dealing with limits'],
+        environments: ['Creative arts, storytelling, advocacy, or mentoring', 'Supportive workplaces that respect individuality', 'Roles where helping people matters more than rigid rules']
+      },
+      ENFJ: {
+        title: 'The Inspiring Protagonist', group: 'Diplomat',
+        tagline: 'Warm, encouraging leader who brings people together around shared purpose.',
+        summary: 'You have a natural gift for reading a room, lifting people’s spirits, and helping others see the best in themselves. You thrive when uniting a group toward a meaningful goal and making sure everyone feels heard along the way.',
+        strengths: ['Inspiring and motivating groups with genuine warmth', 'Sensing group morale and resolving tension early', 'Communicating clearly and persuasively'],
+        blindSpots: ['Over-committing your time to help everyone else', 'Feeling hurt when someone dislikes your decisions', 'Neglecting your own rest while caring for others'],
+        environments: ['Team leadership, coaching, education, or community building', 'People-first organizations with shared mission', 'Collaborative spaces built on trust and communication']
+      },
+      ENFP: {
+        title: 'The Radiant Explorer', group: 'Diplomat',
+        tagline: 'Enthusiastic connector who sees magic in new ideas and genuine human bonds.',
+        summary: 'You bring warmth, curiosity, and contagious energy wherever you go. You love discovering new possibilities, connecting with people from all walks of life, and turning everyday moments into inspiring stories.',
+        strengths: ['Sparking excitement and fresh ideas in any group', 'Making people feel genuinely welcomed and understood', 'Adapting quickly when plans take an unexpected turn'],
+        blindSpots: ['Struggling to stick with dry, repetitive routines', 'Saying yes to too many exciting opportunities at once', 'Feeling restless when micromanaged'],
+        environments: ['Creative storytelling, brand building, outreach, or workshops', 'Open, collaborative cultures with high freedom', 'Variety-rich work centered on people and ideas']
+      },
+      ISTJ: {
+        title: 'The Precision Logistician', group: 'Sentinel',
+        tagline: 'Dependable organizer who values honesty, order, and keeping every promise.',
+        summary: 'You are steady, practical, and deeply reliable. When you say you will do something, people know it will get done right and on time—you value clear facts, proven methods, and honest hard work over flashy shortcuts.',
+        strengths: ['Rock-solid dependability and follow-through', 'Noticing factual details and keeping systems orderly', 'Staying calm and practical during emergencies'],
+        blindSpots: ['Skepticism toward sudden, untested changes', 'Taking on too much responsibility without asking for help', 'Keeping appreciation quiet instead of saying it out loud'],
+        environments: ['Operations, finance, quality assurance, or administration', 'Clear expectations, steady routines, and fair rules', 'Teams that reward accuracy and reliability']
+      },
+      ISFJ: {
+        title: 'The Devoted Defender', group: 'Sentinel',
+        tagline: 'Attentive, caring protector who remembers the details that make people feel valued.',
+        summary: 'You are warm, observant, and quietly dedicated to the people you care about. You notice the small practical things others overlook, follow through faithfully on your commitments, and create a sense of safety and stability wherever you are.',
+        strengths: ['Remembering thoughtful details about people you care for', 'Steady, patient loyalty through thick and thin', 'Keeping homes, teams, and projects running smoothly'],
+        blindSpots: ['Saying yes when you really need to set a boundary', 'Feeling unsettled by sudden, last-minute surprises', 'Keeping stress bottled up rather than asking for support'],
+        environments: ['Healthcare, education, customer care, or project support', 'Warm, respectful teams with clear expectations', 'Roles where practical kindness makes a daily difference']
+      },
+      ESTJ: {
+        title: 'The Executive Director', group: 'Sentinel',
+        tagline: 'Direct, results-driven organizer who brings clear standards and momentum.',
+        summary: 'You like clarity, structure, and getting real results. You naturally step in to organize messy situations, set fair ground rules, and keep everyone moving forward so projects finish on schedule.',
+        strengths: ['Turning chaotic plans into clear, actionable steps', 'Leading directly with clear expectations and fairness', 'High energy and follow-through on real-world goals'],
+        blindSpots: ['Pushing others to follow your exact method too quickly', 'Dismissing abstract ideas before hearing them out', 'Finding it hard to relax when tasks remain unfinished'],
+        environments: ['Management, logistics, operations, or law', 'Structured organizations that value accountability', 'Roles with clear goals and tangible outcomes']
+      },
+      ESFJ: {
+        title: 'The Harmonious Consul', group: 'Sentinel',
+        tagline: 'Warm, socially attentive host who builds welcoming, cooperative communities.',
+        summary: 'You care deeply about harmony, cooperation, and making sure people feel included. You have a gift for bringing folks together, organizing smooth gatherings, and offering practical help the moment someone needs a hand.',
+        strengths: ['Building strong, supportive social and team bonds', 'Organizing events and routines that run seamlessly', 'Communicating warmth and shared values clearly'],
+        blindSpots: ['Taking interpersonal tension or criticism personally', 'Worrying too much about what everyone else thinks', 'Putting everyone else’s schedule ahead of your own'],
+        environments: ['Hospitality, people operations, education, or community leadership', 'Friendly, team-oriented workplaces with clear traditions', 'Roles centered on helping and coordinating people']
+      },
+      ISTP: {
+        title: 'The Tactical Virtuoso', group: 'Explorer',
+        tagline: 'Cool-headed troubleshooter who masters tools, systems, and real-time challenges.',
+        summary: 'You are calm, observant, and fiercely independent. Rather than talking endlessly about theories, you prefer rolling up your sleeves, figuring out how things actually work, and fixing problems cleanly with zero wasted effort.',
+        strengths: ['Staying cool and practical when things go wrong', 'Quick hands-on mastery of tools, tech, or mechanics', 'Solving problems efficiently without unnecessary drama'],
+        blindSpots: ['Keeping feelings private even with close friends', 'Getting bored quickly by rigid, repetitive rules', 'Making sudden solo moves without updating others'],
+        environments: ['Engineering, craftsmanship, technical troubleshooting, or field work', 'High-autonomy roles with hands-on problem solving', 'Flexible spaces free from heavy bureaucracy']
+      },
+      ISFP: {
+        title: 'The Aesthetic Composer', group: 'Explorer',
+        tagline: 'Gentle, observant creator who lives authentically in the present moment.',
+        summary: 'You experience life deeply through your senses and personal values. You are calm, non-judgmental, and quietly creative—preferring to show who you are through thoughtful actions, style, or craft rather than loud speeches.',
+        strengths: ['Strong eye for beauty, design, and sensory detail', 'Calm, accepting presence that puts others at ease', 'Staying authentic and adaptable in the moment'],
+        blindSpots: ['Avoiding tough conversations until frustration builds up', 'Disliking rigid, long-term schedules', 'Downplaying your own talents and achievements'],
+        environments: ['Design, music, photography, craft, or wellness', 'Kind, low-pressure spaces with creative freedom', 'Hands-on work aligned with your personal values']
+      },
+      ESTP: {
+        title: 'The Dynamic Dynamo', group: 'Explorer',
+        tagline: 'Sharp-eyed, action-first realist who thrives in fast-moving situations.',
+        summary: 'You are energetic, observant, and quick on your feet. You read what is happening in the moment better than almost anyone, enjoy calculated risks, and prefer jumping straight into action over sitting in long meetings.',
+        strengths: ['Fast thinking and bold action under pressure', 'Reading people and situations instantly in real time', 'Bringing energy, humor, and momentum to any group'],
+        blindSpots: ['Getting impatient with slow, theoretical planning', 'Chasing excitement over steady long-term follow-through', 'Speaking bluntly before weighing sensitive feelings'],
+        environments: ['Sales, entrepreneurship, live events, sports, or crisis response', 'Fast-paced arenas with immediate feedback', 'Roles that reward boldness and street smarts']
+      },
+      ESFP: {
+        title: 'The Magnetic Performer', group: 'Explorer',
+        tagline: 'Vibrant, generous enthusiast who brings warmth and joy into every room.',
+        summary: 'You love life, people, and shared experiences. You have a natural warmth that draws others in, a great eye for style and atmosphere, and a gift for helping everyone around you enjoy the present moment.',
+        strengths: ['Lifting the mood of any room with genuine warmth', 'Practical generosity and quick adaptability', 'Strong sense for aesthetics, people, and timing'],
+        blindSpots: ['Putting off dry spreadsheets or long-term planning', 'Feeling drained by isolated, quiet desk routines', 'Avoiding uncomfortable conflict when possible'],
+        environments: ['Entertainment, hospitality, design, coaching, or client relations', 'Lively, people-centered spaces with variety', 'Teams that celebrate warmth and spontaneity']
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 6. APPLICATION STATE & RACE-CONDITION-SAFE TIMER CONTROL
+    // -------------------------------------------------------------------------
+    let state = {
+      subjectName: '',
+      currentIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      advanceTimer: null,
+      isComposing: false,
+      demoCycleIndex: 0,
+      reportPlainText: ''
+    };
+
+    const DEMO_PRESETS = [
+      { name: 'Alex • Strategic Visionary', bias: { E: -1, N: 1, T: 1, J: 1 }, neutralRate: 0.04 },
+      { name: 'Maya • Warm Empath',         bias: { E: 1,  N: 1, T: -1, J: -1 }, neutralRate: 0.12 },
+      { name: 'Liam • Steady Tactician',    bias: { E: -1, N: -1, T: 1, J: 1 }, neutralRate: 0.08 },
+      { name: 'Chloe • Idea Catalyst',      bias: { E: 1,  N: 1, T: 1, J: -1 }, neutralRate: 0.18 },
+      { name: 'Noah • Balanced Explorer',   bias: { E: -1, N: 1, T: -1, J: 1 }, neutralRate: 0.48 }
+    ];
+
+    window.onload = function () {
+      // Default strictly to Light Archival Paper Mode on load
+      applyTheme('light');
+
+      const nameInput = document.getElementById('subject-name');
+      nameInput.addEventListener('compositionstart', () => { state.isComposing = true; });
+      nameInput.addEventListener('compositionend', () => { state.isComposing = false; });
+      bindKeyboardShortcuts();
+    };
+
+    function clearPendingAdvance() {
+      if (state.advanceTimer !== null) {
+        clearTimeout(state.advanceTimer);
+        state.advanceTimer = null;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. ASSESSMENT FLOW & KEYBOARD CONTROLS
+    // -------------------------------------------------------------------------
+    function startAssessment() {
+      clearPendingAdvance();
+      const rawName = document.getElementById('subject-name').value.trim();
+      state.subjectName = rawName || 'Anonymous';
+      state.currentIndex = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.reportPlainText = '';
+
+      showScreen('screen-quiz');
+      document.getElementById('nav-reset-btn').classList.remove('hidden');
+      renderQuestion(false);
+    }
+
+    function renderQuestion(animate = true) {
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
+      const num = state.currentIndex + 1;
+      const pct = Math.round((num / total) * 100);
+      const formattedNum = String(num).padStart(2, '0');
+
+      document.getElementById('quiz-counter').textContent = `${formattedNum} / ${total}`;
+      document.getElementById('quiz-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
+
+      const bar = document.getElementById('quiz-progressbar');
+      bar.setAttribute('aria-valuenow', String(num));
+
+      const axisLabels = {
+        EI: 'Social Energy',
+        NS: 'How You Think',
+        TF: 'How You Decide',
+        JP: 'How You Plan'
+      };
+      document.getElementById('quiz-axis-tag').textContent = axisLabels[q.axis];
+      document.getElementById('question-facet').textContent = `Item ${formattedNum} — ${q.facet}`;
+      document.getElementById('question-text').textContent = q.text;
+
+      updateOptionStates(state.answers[state.currentIndex]);
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const completed = state.answers.filter(v => v !== null).length;
+      document.getElementById('answered-status').textContent = `${completed} of ${total} answered`;
+
+      if (animate) {
+        const card = document.getElementById('question-card');
+        card.classList.remove('item-transition');
+        void card.offsetWidth;
+        card.classList.add('item-transition');
+      }
+    }
+
+    function updateOptionStates(val) {
+      const map = { 1: 'opt-agree', 0: 'opt-neutral', '-1': 'opt-disagree' };
+      ['opt-agree', 'opt-neutral', 'opt-disagree'].forEach(id => {
+        document.getElementById(id).setAttribute('aria-pressed', 'false');
+      });
+      if (val !== null && map[val]) {
+        document.getElementById(map[val]).setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    function handleOptionClick(val) {
+      clearPendingAdvance();
+
+      const targetIndex = state.currentIndex;
+      state.answers[targetIndex] = val;
+      updateOptionStates(val);
+
+      const completed = state.answers.filter(v => v !== null).length;
+      document.getElementById('answered-status').textContent = `${completed} of ${QUESTIONS.length} answered`;
+
+      state.advanceTimer = setTimeout(() => {
+        state.advanceTimer = null;
+        if (targetIndex < QUESTIONS.length - 1) {
+          state.currentIndex = targetIndex + 1;
+          renderQuestion(true);
+        } else {
+          computeAndRenderReport();
+        }
+      }, 145);
+    }
+
+    function goPrevQuestion() {
+      clearPendingAdvance();
+      if (state.currentIndex === 0) return;
+      state.currentIndex--;
+      renderQuestion(true);
+    }
+
+    function quickDemoFill() {
+      clearPendingAdvance();
+      const preset = DEMO_PRESETS[state.demoCycleIndex % DEMO_PRESETS.length];
+      state.demoCycleIndex++;
+
+      const rawName = document.getElementById('subject-name').value.trim();
+      state.subjectName = rawName || preset.name;
+
+      state.answers = QUESTIONS.map((q) => {
+        if (Math.random() < preset.neutralRate) return 0;
+        let dir = 1;
+        if (q.axis === 'EI') dir = (q.pole === 'E' ? preset.bias.E : -preset.bias.E);
+        if (q.axis === 'NS') dir = (q.pole === 'N' ? preset.bias.N : -preset.bias.N);
+        if (q.axis === 'TF') dir = (q.pole === 'T' ? preset.bias.T : -preset.bias.T);
+        if (q.axis === 'JP') dir = (q.pole === 'J' ? preset.bias.J : -preset.bias.J);
+        return Math.random() < 0.88 ? dir : -dir;
+      });
+
+      document.getElementById('nav-reset-btn').classList.remove('hidden');
+      showToast('Demo answers generated');
+      computeAndRenderReport();
+    }
+
+    function bindKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        if (state.isComposing || e.isComposing) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        const onStart = !document.getElementById('screen-start').classList.contains('hidden');
+        const onQuiz = !document.getElementById('screen-quiz').classList.contains('hidden');
+        const targetTag = e.target && e.target.tagName;
+
+        // Let native button activation (Begin / Demo / Theme) win over the Enter shortcut.
+        if (onStart && e.key === 'Enter' && targetTag !== 'BUTTON') {
+          e.preventDefault();
+          startAssessment();
+          return;
+        }
+
+        if (onQuiz) {
+          if (e.key === '1') {
+            e.preventDefault();
+            handleOptionClick(1);
+          } else if (e.key === '2') {
+            e.preventDefault();
+            handleOptionClick(0);
+          } else if (e.key === '3') {
+            e.preventDefault();
+            handleOptionClick(-1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+            e.preventDefault();
+            goPrevQuestion();
+          }
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. SCORING ENGINE + PLAIN-ENGLISH DOSSIER GENERATOR
+    // -------------------------------------------------------------------------
+    function computeAndRenderReport() {
+      const raw = { E: 0, I: 0, N: 0, S: 0, T: 0, F: 0, J: 0, P: 0 };
+      const opp = { E: 'I', I: 'E', N: 'S', S: 'N', T: 'F', F: 'T', J: 'P', P: 'J' };
+
+      const zodiacScores = {};
+      const zodiacMaxPossible = {};
+      Object.keys(ZODIAC_DATA).forEach(sign => {
+        zodiacScores[sign] = 0;
+        zodiacMaxPossible[sign] = 0;
+      });
+
+      let decisiveCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const ans = state.answers[idx] !== null ? state.answers[idx] : 0;
+        const pts = 2 * q.weight;
+
+        if (ans === 1) {
+          raw[q.pole] += pts;
+          decisiveCount++;
+        } else if (ans === -1) {
+          raw[opp[q.pole]] += pts;
+          decisiveCount++;
+        } else {
+          raw[q.pole] += pts * 0.5;
+          raw[opp[q.pole]] += pts * 0.5;
+        }
+
+        Object.keys(ZODIAC_DATA).forEach(sign => {
+          const wAgree = q.agreeZodiac[sign] || 0;
+          const wDisagree = q.disagreeZodiac[sign] || 0;
+          const peakForItem = Math.max(wAgree, wDisagree);
+          zodiacMaxPossible[sign] += peakForItem;
+
+          if (ans === 1) {
+            zodiacScores[sign] += wAgree;
+          } else if (ans === -1) {
+            zodiacScores[sign] += wDisagree;
+          } else {
+            zodiacScores[sign] += peakForItem * 0.35;
+          }
+        });
+      });
+
+      function resolveAxis(poleA, poleB) {
+        const sum = raw[poleA] + raw[poleB];
+        if (sum <= 0) {
+          return { winner: poleA, pctA: 50, pctB: 50, margin: 0 };
+        }
+        let pctA = Math.round((raw[poleA] / sum) * 100);
+        if (pctA === 50) pctA = raw[poleA] >= raw[poleB] ? 51 : 49;
+        const pctB = 100 - pctA;
+        return {
+          winner: pctA >= pctB ? poleA : poleB,
+          pctA,
+          pctB,
+          margin: Math.abs(pctA - pctB)
+        };
+      }
+
+      const ei = resolveAxis('E', 'I');
+      const ns = resolveAxis('N', 'S');
+      const tf = resolveAxis('T', 'F');
+      const jp = resolveAxis('J', 'P');
+
+      const mbtiCode = `${ei.winner}${ns.winner}${tf.winner}${jp.winner}`;
+      const profile = MBTI_PROFILES[mbtiCode];
+
+      const rankedZodiacs = Object.keys(ZODIAC_DATA).map(key => {
+        const ratio = zodiacMaxPossible[key] > 0
+          ? zodiacScores[key] / zodiacMaxPossible[key]
+          : 0;
+        const confidence = Math.min(98, Math.max(54, Math.round(50 + ratio * 52)));
+        return {
+          key,
+          ...ZODIAC_DATA[key],
+          ratio,
+          confidence
+        };
+      }).sort((a, b) => b.ratio - a.ratio);
+
+      const primaryZodiac = rankedZodiacs[0];
+      const runnerUpZodiac = rankedZodiacs[1];
+
+      // Composite Score (0 - 100) for Class A to SSS
+      const decisivenessPct = decisiveCount / QUESTIONS.length;
+      const avgMargin = (ei.margin + ns.margin + tf.margin + jp.margin) / 4;
+      const polarizationPct = Math.min(1, avgMargin / 66);
+      const clarityPoints = Math.round((decisivenessPct * 40) + (polarizationPct * 35)); // max 75
+
+      const separationBonus = Math.min(6, Math.round((primaryZodiac.ratio - runnerUpZodiac.ratio) * 60));
+      const coherencePoints = Math.min(25, Math.round(primaryZodiac.ratio * 21) + separationBonus); // max 25
+
+      const compositeScore = Math.min(100, clarityPoints + coherencePoints);
+
+      let tier = {
+        rank: 'A',
+        css: 'stamp-A',
+        label: 'Flexible & Balanced',
+        desc: 'You chose "Mild / Not Sure" on many items, which means you adapt easily to different situations instead of locking into one rigid habit.'
+      };
+
+      if (compositeScore >= 95) {
+        tier = {
+          rank: 'SSS',
+          css: 'stamp-SSS',
+          label: 'Ultra-Rare Clarity',
+          desc: 'Almost every single answer pointed in one unmistakable direction, giving you an ultra-rare, crystal-clear personality and zodiac match.'
+        };
+      } else if (compositeScore >= 88) {
+        tier = {
+          rank: 'SS',
+          css: 'stamp-SS',
+          label: 'Standout Profile',
+          desc: 'You answered decisively with very few neutral picks, showing strong self-awareness and a remarkably clear personality pattern.'
+        };
+      } else if (compositeScore >= 80) {
+        tier = {
+          rank: 'S',
+          css: 'stamp-S',
+          label: 'Clear & Distinct',
+          desc: 'Your preferences are well-defined across all four traits and line up cleanly with your guessed zodiac sign.'
+        };
+      } else if (compositeScore >= 70) {
+        tier = {
+          rank: 'AAA',
+          css: 'stamp-AAA',
+          label: 'Strong Core Traits',
+          desc: 'You have clear core habits while keeping enough flexibility to adjust when life calls for a different approach.'
+        };
+      } else if (compositeScore >= 60) {
+        tier = {
+          rank: 'AA',
+          css: 'stamp-AA',
+          label: 'Grounded & Steady',
+          desc: 'You lean toward clear natural habits while staying open-minded on several middle-ground questions.'
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // POPULATE PLAIN-ENGLISH DOSSIER
+      // -----------------------------------------------------------------------
+      document.getElementById('rep-subject').textContent = state.subjectName;
+      document.getElementById('rep-mbti').textContent = mbtiCode;
+      document.getElementById('rep-group').textContent = profile.group;
+      document.getElementById('rep-title').textContent = profile.title;
+      document.getElementById('rep-tagline').textContent = profile.tagline;
+      document.getElementById('rep-summary').textContent = profile.summary;
+
+      // Inferred Zodiac
+      document.getElementById('rep-zodiac-svg').innerHTML = ZODIAC_SVGS[primaryZodiac.key];
+      document.getElementById('rep-zodiac-name').textContent = primaryZodiac.name;
+      document.getElementById('rep-zodiac-confidence').textContent = `${primaryZodiac.confidence}% match`;
+      document.getElementById('rep-zodiac-element').textContent = `${primaryZodiac.element} sign`;
+      document.getElementById('rep-zodiac-runnerup').textContent = `${runnerUpZodiac.name} (${runnerUpZodiac.confidence}%)`;
+
+      // Class Rank Stamp
+      const tierCard = document.getElementById('rep-tier-card');
+      tierCard.className = `${tier.css} w-full md:w-auto min-w-[148px] px-4 py-3.5 rounded-[3px] text-center space-y-1`;
+      document.getElementById('rep-tier-rank').textContent = tier.rank;
+      document.getElementById('rep-tier-label').textContent = tier.label;
+      document.getElementById('rep-composite-score').textContent = String(compositeScore);
+
+      // Why We Guessed Zodiac & Class Rank
+      document.getElementById('rep-why-zodiac-title').textContent = primaryZodiac.name;
+      document.getElementById('rep-why-zodiac-text').textContent =
+        `${primaryZodiac.whyText} In particular, your answers highlighted ${primaryZodiac.clues}.`;
+      document.getElementById('rep-synthesis-text').textContent =
+        `Put together, your ${mbtiCode} (${profile.title}) side and your strong ${primaryZodiac.name} habits reinforce each other. ${profile.tagline} At the same time, your answers highlighted ${primaryZodiac.clues}.`;
+
+      document.getElementById('rep-why-rank-title').textContent = tier.rank;
+      document.getElementById('rep-tier-desc').textContent = tier.desc;
+      document.getElementById('rep-clarity-val').textContent = `${clarityPoints} / 75 pts`;
+      document.getElementById('rep-coherence-val').textContent = `${coherencePoints} / 25 pts`;
+
+      // 4 Core Traits (Plain-English labels + clear human descriptions)
+      const axes = [
+        {
+          title: 'Social Energy',
+          lCode: 'E', lName: 'Extraverted', lPct: ei.pctA,
+          rCode: 'I', rName: 'Introverted', rPct: ei.pctB,
+          win: ei.winner,
+          explain: ei.winner === 'E'
+            ? 'You gain energy from lively conversation, shared momentum, and being around people.'
+            : 'You recharge best in quiet spaces and prefer thinking things through before speaking up.'
+        },
+        {
+          title: 'How You Think',
+          lCode: 'N', lName: 'Intuitive', lPct: ns.pctA,
+          rCode: 'S', rName: 'Practical', rPct: ns.pctB,
+          win: ns.winner,
+          explain: ns.winner === 'N'
+            ? 'You focus on big-picture patterns, future possibilities, and reading between the lines.'
+            : 'You trust concrete facts, hands-on experience, and what works right now in real life.'
+        },
+        {
+          title: 'How You Decide',
+          lCode: 'T', lName: 'Logical', lPct: tf.pctA,
+          rCode: 'F', rName: 'Empathetic', rPct: tf.pctB,
+          win: tf.winner,
+          explain: tf.winner === 'T'
+            ? 'You weigh objective fairness, cause-and-effect, and honest truth first when making choices.'
+            : 'You weigh personal values, harmony, and how a choice will affect people’s feelings.'
+        },
+        {
+          title: 'How You Plan',
+          lCode: 'J', lName: 'Structured', lPct: jp.pctA,
+          rCode: 'P', rName: 'Flexible', rPct: jp.pctB,
+          win: jp.winner,
+          explain: jp.winner === 'J'
+            ? 'You feel clearest with settled plans, organized lists, and finishing tasks ahead of schedule.'
+            : 'You prefer keeping options open, adapting on the fly, and following bursts of curiosity.'
+        }
+      ];
+
+      document.getElementById('rep-axes-grid').innerHTML = axes.map(ax => {
+        const leftWins = ax.win === ax.lCode;
+        return `
+          <div class="space-y-2 pb-4 hairline-b">
+            <div class="flex items-baseline justify-between text-xs">
+              <span class="font-mono ink-secondary">${ax.title}</span>
+              <span class="font-mono ink-accent font-medium">${leftWins ? ax.lName : ax.rName}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono tabular-nums">
+              <span class="${leftWins ? 'ink-primary font-semibold' : 'ink-muted'}">${ax.lName} (${ax.lCode}) ${ax.lPct}%</span>
+              <span class="${!leftWins ? 'ink-primary font-semibold' : 'ink-muted'}">${ax.rPct}% ${ax.rName} (${ax.rCode})</span>
+            </div>
+            <div class="w-full h-[3px] flex overflow-hidden" style="background-color: var(--bar-track);">
+              <div style="width: ${ax.lPct}%; background-color: ${leftWins ? 'var(--ink-accent)' : 'var(--bar-muted)'};"></div>
+              <div style="width: ${ax.rPct}%; background-color: ${!leftWins ? 'var(--ink-accent)' : 'var(--bar-muted)'};"></div>
+            </div>
+            <p class="text-xs ink-secondary leading-relaxed pt-0.5">${ax.explain}</p>
+          </div>
+        `;
+      }).join('');
+
+      const renderList = (elId, items) => {
+        document.getElementById(elId).innerHTML = items.map(t =>
+          `<li class="flex items-start gap-2.5"><span class="ink-accent font-mono select-none" aria-hidden="true">—</span><span>${t}</span></li>`
+        ).join('');
+      };
+      renderList('rep-strengths', profile.strengths);
+      renderList('rep-blindspots', profile.blindSpots);
+      renderList('rep-environments', profile.environments);
+
+      state.reportPlainText = [
+        `AETHERTYPE — PERSONALITY & ZODIAC DOSSIER`,
+        `Prepared for: ${state.subjectName}`,
+        `Personality Type: ${mbtiCode} — ${profile.title} (${profile.group})`,
+        `Guessed Zodiac Sign: ${primaryZodiac.name} (${primaryZodiac.confidence}% match • ${primaryZodiac.element})`,
+        `Second Closest Sign: ${runnerUpZodiac.name} (${runnerUpZodiac.confidence}%)`,
+        `Class Rank: Class ${tier.rank} — ${tier.label} (${compositeScore}/100)`,
+        `4 Core Traits: Social Energy (E ${ei.pctA}% / I ${ei.pctB}%) | How You Think (N ${ns.pctA}% / S ${ns.pctB}%) | How You Decide (T ${tf.pctA}% / F ${tf.pctB}%) | How You Plan (J ${jp.pctA}% / P ${jp.pctB}%)`,
+        `Developed by Harvy Jay (eugene)`
+      ].join('\n');
+
+      showScreen('screen-report');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. HELPERS
+    // -------------------------------------------------------------------------
+    function showScreen(id) {
+      ['screen-start', 'screen-quiz', 'screen-report'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function resetToHome() {
+      clearPendingAdvance();
+      state.currentIndex = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.reportPlainText = '';
+      document.getElementById('nav-reset-btn').classList.add('hidden');
+      showScreen('screen-start');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function copyReportSummary() {
+      if (!state.reportPlainText) return;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(state.reportPlainText);
+          showToast('Dossier summary copied to clipboard');
+          return;
+        } catch (e) {
+          // Fall through to the legacy copy path below.
+        }
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = state.reportPlainText;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      try {
+        document.execCommand('copy');
+        showToast('Dossier summary copied to clipboard');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-16', 'opacity-0');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
