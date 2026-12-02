@@ -9,11 +9,18 @@
 Fifty questions. One editorial dossier.  
 Your 16-type mind, your closest zodiac match, and a rank from **A** to **SSS**.
 
+[![Live demo](https://img.shields.io/badge/live_demo-aethertype--mu.vercel.app-B83A2D?style=flat-square&logo=vercel&logoColor=white)](https://aethertype-mu.vercel.app/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](#)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
 [![Single file](https://img.shields.io/badge/single_file-no_build-141413?style=flat-square)](#)
 [![Print ready](https://img.shields.io/badge/print-A4_%2F_Letter-B83A2D?style=flat-square)](#)
+
+<p align="center">
+  <a href="https://aethertype-mu.vercel.app/">
+    <img src="https://img.shields.io/badge/OPEN_THE_LIVE_ASSESSMENT-B83A2D?style=for-the-badge&logo=vercel&logoColor=white" alt="Open the live AetherType assessment" />
+  </a>
+</p>
 
 </div>
 
@@ -22,7 +29,8 @@ Your 16-type mind, your closest zodiac match, and a rank from **A** to **SSS**.
 ## 🖼 Preview
 
 <p align="center">
-  <em>From the front sheet to the finished dossier.</em>
+  <em>From the front sheet to the finished dossier.</em><br />
+  <a href="https://aethertype-mu.vercel.app/"><strong>Try the live version →</strong></a>
 </p>
 
 <table>
@@ -44,7 +52,7 @@ Your 16-type mind, your closest zodiac match, and a rank from **A** to **SSS**.
 
 ## 🧭 The idea
 
-AetherType is a self-contained personality assessment dressed like an archival specimen sheet. You answer fifty short statements about everyday habits and instincts — no birthday, no zodiac picker, no account. The dossier reads the pattern in your answers and returns:
+AetherType is a browser-based personality assessment dressed like an archival specimen sheet. You answer fifty short statements about everyday habits and instincts — no birthday, no zodiac picker, no account. The dossier reads the pattern in your answers and returns:
 
 - a **four-letter personality type** with a named archetype,
 - a **blind zodiac guess** based purely on behavior,
@@ -63,7 +71,7 @@ It is part personality quiz, part editorial experiment, and part excuse to use h
 | 🌗 | **Light / dark mode** | Warm archival paper by day, true off-black by night. |
 | ⌨️ | **Keyboard flow** | `1` / `2` / `3` to answer, `←` or `Backspace` to go back, `Enter` to begin. |
 | 🖨 | **Print / PDF** | A dedicated one-sheet dossier layout for A4 and Letter, with a stacked fallback for narrow paper. |
-| 🔒 | **Local-only** | Answers live in memory in your browser. There is no backend, no tracking, and no upload. |
+| 🔒 | **Private by design** | Static site, no backend. Answers stay in memory in your browser; no tracking and no upload. |
 
 ## 🖋 How it works
 
@@ -115,6 +123,12 @@ Open a completed dossier and hit **Print / Save PDF**. The print stylesheet swit
 
 ## 🚀 Run it
 
+### Online
+
+The fastest way to try it: **[aethertype-mu.vercel.app](https://aethertype-mu.vercel.app/)**
+
+### Locally
+
 No install, no build step.
 
 ```bash
@@ -163,7 +177,7 @@ To switch it back on, remove the `hidden` attribute from `#demo-button` in `inde
 
 ## 🔒 Privacy
 
-There is no server, no analytics, and no storage of your answers. Refreshing the page clears the run. The only external requests are the Tailwind CDN and Google Fonts.
+AetherType is a static page hosted on Vercel, with no backend and no analytics. Your answers stay in memory in your browser and are cleared when you refresh. The only external requests are the Tailwind CDN and Google Fonts.
 
 ## ⚠️ A note on accuracy
 
