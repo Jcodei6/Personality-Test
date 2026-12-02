@@ -763,19 +763,19 @@
     <section id="screen-quiz" class="hidden view-fade w-full space-y-5" aria-label="50-Question Assessment">
       <!-- Thin 2px Archival Progress Rule -->
       <div class="space-y-2">
-        <div class="flex items-baseline justify-between text-xs font-mono tabular-nums">
-          <span id="quiz-counter" class="ink-primary font-semibold">01 / 50</span>
+        <div class="flex items-baseline justify-between gap-3 text-xs font-mono tabular-nums">
           <span id="quiz-axis-tag" class="ink-secondary">Social Energy</span>
-          <span id="quiz-pct" class="ink-muted">2%</span>
+          <span id="quiz-pct" class="ink-primary font-semibold">2% complete</span>
         </div>
         <div
           class="w-full h-[2px] overflow-hidden"
           style="background-color: var(--bar-track);"
           role="progressbar"
           aria-label="Assessment progress"
-          aria-valuemin="1"
-          aria-valuemax="50"
-          aria-valuenow="1"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="2"
+          aria-valuetext="2% complete"
           id="quiz-progressbar"
         >
           <div
@@ -790,7 +790,7 @@
       <div id="question-card" class="specimen-sheet p-7 sm:p-11 space-y-8">
         <div class="space-y-3 min-h-[120px] flex flex-col justify-center">
           <div id="question-facet" class="text-xs font-mono ink-muted tabular-nums">
-            Item 01 — Social Recharge
+            Social Recharge
           </div>
           <h2 id="question-text" aria-live="polite" aria-atomic="true" class="font-serif text-2xl sm:text-[28px] font-normal ink-primary leading-[1.35]">
             Loading statement...
@@ -1174,209 +1174,209 @@
     const QUESTIONS = [
       // --- AXIS 1: EXTRAVERSION (E) vs INTROVERSION (I) [13 Items] ---
       { id: 1, axis: 'EI', pole: 'E', weight: 1.15, facet: 'Social Recharge',
-        text: 'After a demanding week, lively conversations and social gatherings recharge me faster than solitary downtime.',
+        text: 'After a busy week, talking with people gives me more energy than spending time alone.',
         agreeZodiac: { leo: 2.2, sagittarius: 2.0, gemini: 1.8, libra: 1.5 },
         disagreeZodiac: { scorpio: 2.0, cancer: 1.8, virgo: 1.6, pisces: 1.6 } },
       { id: 2, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Thinking Before Speaking',
-        text: 'I prefer to thoroughly organize my thoughts in my head before speaking up in a group.',
+        text: 'I like to sort out my thoughts before I speak in a group.',
         agreeZodiac: { capricorn: 1.9, virgo: 1.8, scorpio: 1.8, aquarius: 1.5 },
         disagreeZodiac: { aries: 2.0, gemini: 1.9, leo: 1.7 } },
       { id: 3, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Breaking the Ice',
-        text: 'In a room full of strangers, I naturally introduce myself and start conversations.',
+        text: 'In a room full of new people, I usually introduce myself first.',
         agreeZodiac: { libra: 2.2, leo: 2.0, aries: 1.8, gemini: 1.7 },
         disagreeZodiac: { cancer: 1.9, taurus: 1.8, scorpio: 1.7 } },
       { id: 4, axis: 'EI', pole: 'I', weight: 1.15, facet: 'Social Battery',
-        text: 'Long stretches of socializing drain my energy, even when I genuinely like the people around me.',
+        text: 'Even when I like everyone there, a long time socializing leaves me drained.',
         agreeZodiac: { pisces: 2.1, cancer: 1.9, taurus: 1.7, virgo: 1.6 },
         disagreeZodiac: { leo: 2.1, sagittarius: 1.9, libra: 1.6 } },
       { id: 5, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Talking Ideas Out',
-        text: 'Talking an idea out loud with someone helps me figure it out faster than thinking alone.',
+        text: 'Saying an idea out loud helps me understand it better than thinking alone.',
         agreeZodiac: { gemini: 2.3, libra: 1.8, aries: 1.6 },
         disagreeZodiac: { scorpio: 1.9, aquarius: 1.8, capricorn: 1.7 } },
       { id: 6, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Close Circle',
-        text: 'I would rather have two or three deeply trusted friends than a huge circle of casual acquaintances.',
+        text: 'I would rather have a few close friends than a large group of casual ones.',
         agreeZodiac: { scorpio: 2.4, cancer: 2.1, taurus: 1.9 },
         disagreeZodiac: { gemini: 2.0, sagittarius: 1.9, libra: 1.8 } },
       { id: 7, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Open Expressiveness',
-        text: 'People rarely have to guess what I am feeling because I naturally show my excitement and reactions.',
+        text: 'People can usually tell how I feel because I show my reactions openly.',
         agreeZodiac: { aries: 2.2, leo: 2.2, sagittarius: 1.8 },
         disagreeZodiac: { scorpio: 2.2, capricorn: 1.9, aquarius: 1.6 } },
       { id: 8, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Quiet Focus',
-        text: 'I do my best thinking when I have uninterrupted quiet time to myself.',
+        text: 'I think best when I have quiet time with no interruptions.',
         agreeZodiac: { aquarius: 2.0, virgo: 1.9, capricorn: 1.8, pisces: 1.7 },
         disagreeZodiac: { gemini: 1.9, leo: 1.8, libra: 1.6 } },
       { id: 9, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Group Energy',
-        text: 'Fast-paced group brainstorming energizes me and brings out my sharpest ideas.',
+        text: 'Fast group brainstorming gives me energy and brings out my best ideas.',
         agreeZodiac: { gemini: 2.2, aries: 1.9, sagittarius: 1.8, leo: 1.6 },
         disagreeZodiac: { taurus: 1.9, virgo: 1.8, cancer: 1.6 } },
       { id: 10, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Measured Replies',
-        text: 'When asked an important question, I prefer to pause and think carefully rather than answer right away.',
+        text: 'When I am asked something important, I like to pause and think before I answer.',
         agreeZodiac: { libra: 1.9, virgo: 1.8, capricorn: 1.8, pisces: 1.6 },
         disagreeZodiac: { aries: 2.3, sagittarius: 1.8, gemini: 1.6 } },
       { id: 11, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Weekend Pace',
-        text: 'I feel restless if I spend an entire weekend at home without going out or seeing people.',
+        text: 'I feel restless if I spend a whole weekend at home without seeing anyone.',
         agreeZodiac: { sagittarius: 2.2, leo: 1.9, gemini: 1.9, aries: 1.7 },
         disagreeZodiac: { taurus: 2.1, cancer: 1.9, pisces: 1.8, scorpio: 1.6 } },
       { id: 12, axis: 'EI', pole: 'I', weight: 1.0, facet: 'Observing First',
-        text: 'In larger meetings, I tend to watch and listen quietly until I have a solid point to make.',
+        text: 'In big meetings, I usually listen first and speak only when I have something clear to say.',
         agreeZodiac: { scorpio: 2.2, capricorn: 2.0, aquarius: 1.7 },
         disagreeZodiac: { leo: 2.0, aries: 1.9, gemini: 1.7 } },
       { id: 13, axis: 'EI', pole: 'E', weight: 1.0, facet: 'Lively Environments',
-        text: 'I enjoy being right in the middle of busy events where lots of conversations are happening at once.',
+        text: 'I enjoy being in the middle of busy events with lots of conversations.',
         agreeZodiac: { leo: 2.3, gemini: 2.1, libra: 1.8 },
         disagreeZodiac: { cancer: 2.0, virgo: 1.8, taurus: 1.8 } },
 
       // --- AXIS 2: INTUITION (N) vs SENSING (S) [13 Items] ---
       { id: 14, axis: 'NS', pole: 'N', weight: 1.15, facet: 'Big-Picture Patterns',
-        text: 'I am more interested in hidden patterns and future possibilities than in immediate everyday facts.',
+        text: 'I care more about big patterns and future possibilities than everyday details.',
         agreeZodiac: { aquarius: 2.3, pisces: 2.0, sagittarius: 1.8, scorpio: 1.6 },
         disagreeZodiac: { taurus: 2.2, virgo: 2.1, capricorn: 1.8 } },
       { id: 15, axis: 'NS', pole: 'S', weight: 1.15, facet: 'Proven Facts',
-        text: 'I trust hands-on experience and hard facts far more than abstract theories or hunches.',
+        text: 'I trust real experience and facts more than theories or guesses.',
         agreeZodiac: { taurus: 2.3, virgo: 2.2, capricorn: 2.0 },
         disagreeZodiac: { aquarius: 2.1, pisces: 2.1, sagittarius: 1.8 } },
       { id: 16, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Metaphors & Symbols',
-        text: 'I often use metaphors, stories, or comparisons when explaining an idea to someone.',
+        text: 'I often use stories or comparisons to explain an idea.',
         agreeZodiac: { pisces: 2.4, sagittarius: 2.0, gemini: 1.8, aquarius: 1.6 },
         disagreeZodiac: { virgo: 2.0, capricorn: 1.9, taurus: 1.8 } },
       { id: 17, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Noticing Details',
-        text: 'I quickly spot small changes in a room, someone’s appearance, or how something is put together.',
+        text: 'I quickly notice small changes in a room or in how something is put together.',
         agreeZodiac: { virgo: 2.4, taurus: 2.1, cancer: 1.7 },
         disagreeZodiac: { sagittarius: 1.9, aquarius: 1.8, pisces: 1.7 } },
       { id: 18, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Looking Ahead',
-        text: 'My mind spends more time imagining where things could be five years from now than focusing on today’s errands.',
+        text: 'I spend more time imagining the future than thinking about today’s errands.',
         agreeZodiac: { aquarius: 2.4, sagittarius: 2.1, capricorn: 1.5 },
         disagreeZodiac: { taurus: 2.2, cancer: 1.8, virgo: 1.7 } },
       { id: 19, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Step-by-Step Learning',
-        text: 'When learning something new, I prefer clear step-by-step instructions with real examples.',
+        text: 'When I learn something new, I prefer clear steps and real examples.',
         agreeZodiac: { virgo: 2.2, capricorn: 2.0, taurus: 1.9 },
         disagreeZodiac: { aquarius: 2.1, gemini: 1.9, sagittarius: 1.8 } },
       { id: 20, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Fresh Approaches',
-        text: 'Inventing a brand-new way to do something excites me more than following a traditional method.',
+        text: 'I get excited about finding a new way to do something instead of the usual way.',
         agreeZodiac: { aquarius: 2.5, aries: 2.0, sagittarius: 1.8 },
         disagreeZodiac: { taurus: 2.4, cancer: 2.0, capricorn: 1.8 } },
       { id: 21, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Practical Results',
-        text: 'I judge an idea mainly by whether it actually works in real life right now.',
+        text: 'I judge an idea by whether it works in real life right now.',
         agreeZodiac: { capricorn: 2.2, taurus: 2.1, virgo: 2.0 },
         disagreeZodiac: { pisces: 2.1, aquarius: 1.9, sagittarius: 1.7 } },
       { id: 22, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Reading Between Lines',
-        text: 'I naturally look for the hidden meaning behind what people say rather than taking words at face value.',
+        text: 'I often look for the deeper meaning behind what people say.',
         agreeZodiac: { scorpio: 2.5, pisces: 2.0, cancer: 1.8 },
         disagreeZodiac: { aries: 1.9, taurus: 1.8, sagittarius: 1.6 } },
       { id: 23, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Hands-On Focus',
-        text: 'I feel most satisfied when working on practical, tangible tasks where I can see clear progress.',
+        text: 'I feel most satisfied when I can see clear progress on practical tasks.',
         agreeZodiac: { taurus: 2.3, virgo: 2.0, capricorn: 1.9, aries: 1.6 },
         disagreeZodiac: { pisces: 2.2, aquarius: 1.9, gemini: 1.6 } },
       { id: 24, axis: 'NS', pole: 'N', weight: 1.0, facet: 'What-If Thinking',
-        text: 'One interesting idea often sparks a whole chain of "what if" scenarios in my imagination.',
+        text: 'One interesting idea often starts a chain of "what if" thoughts in my mind.',
         agreeZodiac: { gemini: 2.2, pisces: 2.2, aquarius: 2.0, sagittarius: 1.8 },
         disagreeZodiac: { taurus: 2.1, capricorn: 1.9, virgo: 1.7 } },
       { id: 25, axis: 'NS', pole: 'S', weight: 1.0, facet: 'Accurate Recall',
-        text: 'When telling a story about something that happened, I naturally remember exact facts, numbers, and order of events.',
+        text: 'When I tell a story, I remember the exact facts, numbers, and order of events.',
         agreeZodiac: { virgo: 2.4, capricorn: 2.0, gemini: 1.5 },
         disagreeZodiac: { pisces: 2.3, sagittarius: 1.9, leo: 1.6 } },
       { id: 26, axis: 'NS', pole: 'N', weight: 1.0, facet: 'Deep Questions',
-        text: 'I enjoy talking about big life or philosophical questions even if there is no immediate practical answer.',
+        text: 'I enjoy talking about big life questions even when there is no practical answer.',
         agreeZodiac: { sagittarius: 2.4, aquarius: 2.2, gemini: 1.8, pisces: 1.6 },
         disagreeZodiac: { taurus: 2.1, capricorn: 1.9, virgo: 1.8 } },
 
       // --- AXIS 3: THINKING (T) vs FEELING (F) [12 Items] ---
       { id: 27, axis: 'TF', pole: 'T', weight: 1.15, facet: 'Logic Over Harmony',
-        text: 'When making a hard decision, I put objective logic first—even if it might upset someone.',
+        text: 'When a decision is hard, I put logic first, even if it upsets someone.',
         agreeZodiac: { aquarius: 2.2, capricorn: 2.1, virgo: 1.8, scorpio: 1.7 },
         disagreeZodiac: { libra: 2.3, cancer: 2.2, pisces: 2.0 } },
       { id: 28, axis: 'TF', pole: 'F', weight: 1.15, facet: 'People Impact First',
-        text: 'Before making a choice, I naturally think about how it will make everyone involved feel.',
+        text: 'Before I choose, I think about how everyone involved will feel.',
         agreeZodiac: { cancer: 2.4, pisces: 2.2, libra: 2.1 },
         disagreeZodiac: { aquarius: 2.1, capricorn: 2.0, aries: 1.8 } },
       { id: 29, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Stepping Back',
-        text: 'I can easily set emotions aside to judge whether an argument actually makes logical sense.',
+        text: 'I can set my feelings aside to judge whether an argument makes sense.',
         agreeZodiac: { aquarius: 2.4, virgo: 2.0, capricorn: 1.9, gemini: 1.6 },
         disagreeZodiac: { cancer: 2.2, pisces: 2.0, leo: 1.7 } },
       { id: 30, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Sensing the Room',
-        text: 'I pick up right away when the mood in a room turns tense, and I want to smooth things over.',
+        text: 'I notice right away when a room feels tense, and I want to make it better.',
         agreeZodiac: { libra: 2.4, cancer: 2.2, pisces: 2.0, leo: 1.5 },
         disagreeZodiac: { aquarius: 2.2, capricorn: 1.9, scorpio: 1.6 } },
       { id: 31, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Direct Honesty',
-        text: 'I believe straightforward honesty is more respectful than sugarcoating feedback to spare someone’s feelings.',
+        text: 'I think honest feedback is more respectful than softening it to protect someone’s feelings.',
         agreeZodiac: { aries: 2.4, sagittarius: 2.2, capricorn: 1.8, scorpio: 1.7 },
         disagreeZodiac: { libra: 2.3, pisces: 2.1, cancer: 1.9 } },
       { id: 32, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Gentle Feedback',
-        text: 'When giving criticism, I wrap it in encouragement so the other person feels supported and respected.',
+        text: 'When I give criticism, I add encouragement so the other person feels supported.',
         agreeZodiac: { libra: 2.4, leo: 1.9, cancer: 1.9, pisces: 1.8 },
         disagreeZodiac: { aries: 2.2, aquarius: 1.9, capricorn: 1.7 } },
       { id: 33, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Consistent Rules',
-        text: 'Being fair means applying the exact same rules to everyone without making personal exceptions.',
+        text: 'Being fair means applying the same rules to everyone, with no exceptions.',
         agreeZodiac: { capricorn: 2.3, aquarius: 2.0, virgo: 1.9, libra: 1.5 },
         disagreeZodiac: { pisces: 2.2, cancer: 2.1, leo: 1.6 } },
       { id: 34, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Individual Context',
-        text: 'Being fair means looking at each person’s unique situation and feelings before judging.',
+        text: 'Being fair means considering each person’s situation and feelings before judging.',
         agreeZodiac: { pisces: 2.4, cancer: 2.2, libra: 1.9 },
         disagreeZodiac: { capricorn: 2.1, virgo: 1.9, aries: 1.7 } },
       { id: 35, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Fixing the Problem',
-        text: 'When a friend tells me about a problem, my first instinct is to find the cause and suggest practical solutions.',
+        text: 'When a friend shares a problem, my first instinct is to find the cause and suggest a solution.',
         agreeZodiac: { virgo: 2.4, capricorn: 2.0, aquarius: 1.9, aries: 1.6 },
         disagreeZodiac: { cancer: 2.2, pisces: 2.2, libra: 1.7 } },
       { id: 36, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Listening First',
-        text: 'When a friend is upset, my first priority is to listen and comfort them before offering advice.',
+        text: 'When a friend is upset, I listen and comfort them before giving advice.',
         agreeZodiac: { cancer: 2.4, pisces: 2.3, libra: 1.9, leo: 1.6 },
         disagreeZodiac: { virgo: 2.1, capricorn: 2.0, aquarius: 1.8 } },
       { id: 37, axis: 'TF', pole: 'T', weight: 1.0, facet: 'Friendly Debate',
-        text: 'I enjoy a sharp debate about ideas and rarely take strong disagreement personally.',
+        text: 'I enjoy a good debate about ideas and rarely take disagreement personally.',
         agreeZodiac: { gemini: 2.2, aquarius: 2.2, aries: 1.9, sagittarius: 1.8 },
         disagreeZodiac: { cancer: 2.3, pisces: 2.0, taurus: 1.7 } },
       { id: 38, axis: 'TF', pole: 'F', weight: 1.0, facet: 'Heart-Led Choices',
-        text: 'My biggest life decisions are guided mostly by my personal values and what feels meaningful in my heart.',
+        text: 'My biggest life choices are guided by my values and what feels meaningful to me.',
         agreeZodiac: { leo: 2.2, scorpio: 2.0, pisces: 2.0, cancer: 1.9 },
         disagreeZodiac: { capricorn: 2.0, virgo: 1.9, aquarius: 1.7 } },
 
       // --- AXIS 4: JUDGING (J) vs PERCEIVING (P) [12 Items] ---
       { id: 39, axis: 'JP', pole: 'J', weight: 1.15, facet: 'Settled Plans',
-        text: 'I feel noticeably calmer and clearer once a plan is decided and locked into my calendar.',
+        text: 'I feel calmer once a plan is decided and on my calendar.',
         agreeZodiac: { capricorn: 2.4, virgo: 2.1, taurus: 2.0, scorpio: 1.7 },
         disagreeZodiac: { sagittarius: 2.3, gemini: 2.2, pisces: 1.9 } },
       { id: 40, axis: 'JP', pole: 'P', weight: 1.15, facet: 'Keeping Options Open',
-        text: 'I like keeping my options open as long as possible in case a better opportunity pops up.',
+        text: 'I like to keep my options open in case something better comes along.',
         agreeZodiac: { gemini: 2.4, sagittarius: 2.3, pisces: 2.0, aquarius: 1.7 },
         disagreeZodiac: { capricorn: 2.3, taurus: 2.2, virgo: 2.0 } },
       { id: 41, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Lists & Schedules',
-        text: 'I do my best work when I have a clear schedule, a prioritized to-do list, and set milestones.',
+        text: 'I do my best work with a clear schedule, a to-do list, and set milestones.',
         agreeZodiac: { virgo: 2.5, capricorn: 2.4, taurus: 1.8 },
         disagreeZodiac: { pisces: 2.3, sagittarius: 2.2, gemini: 1.9 } },
       { id: 42, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Flexible Flow',
-        text: 'Strict schedules feel stifling to me; I work best when I can follow bursts of energy and curiosity.',
+        text: 'Strict schedules feel too tight; I work best when I can follow my energy and curiosity.',
         agreeZodiac: { sagittarius: 2.4, aquarius: 2.1, pisces: 2.0, gemini: 1.9 },
         disagreeZodiac: { capricorn: 2.4, virgo: 2.3, taurus: 1.9 } },
       { id: 43, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Finishing Early',
-        text: 'I prefer finishing important work well ahead of the deadline rather than rushing at the end.',
+        text: 'I prefer to finish important work early instead of rushing at the deadline.',
         agreeZodiac: { capricorn: 2.4, virgo: 2.3, cancer: 1.7 },
         disagreeZodiac: { gemini: 2.1, sagittarius: 2.0, aries: 1.8 } },
       { id: 44, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Last-Minute Spark',
-        text: 'A close deadline actually sharpens my focus and gives me a burst of creative energy.',
+        text: 'A close deadline sharpens my focus and gives me a burst of creative energy.',
         agreeZodiac: { aries: 2.2, gemini: 2.1, sagittarius: 1.9, aquarius: 1.7 },
         disagreeZodiac: { virgo: 2.3, capricorn: 2.2, taurus: 1.9 } },
       { id: 45, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Tidy Space',
-        text: 'Having an organized workspace and predictable daily routines helps keep my mind clear.',
+        text: 'An organized workspace and a steady routine help keep my mind clear.',
         agreeZodiac: { virgo: 2.5, taurus: 2.2, capricorn: 2.0 },
         disagreeZodiac: { sagittarius: 2.1, pisces: 2.0, aquarius: 1.9 } },
       { id: 46, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Spontaneous Detours',
-        text: 'On trips or projects, I enjoy discovering unexpected detours more than sticking to a strict itinerary.',
+        text: 'On trips or projects, I enjoy unexpected detours more than a strict plan.',
         agreeZodiac: { sagittarius: 2.5, gemini: 2.1, pisces: 2.0, aries: 1.7 },
         disagreeZodiac: { virgo: 2.3, capricorn: 2.2, taurus: 2.0 } },
       { id: 47, axis: 'JP', pole: 'J', weight: 1.0, facet: 'One Task at a Time',
-        text: 'I strongly prefer finishing one project completely before starting another.',
+        text: 'I prefer to finish one project completely before starting another.',
         agreeZodiac: { taurus: 2.3, capricorn: 2.2, scorpio: 2.0, virgo: 1.9 },
         disagreeZodiac: { gemini: 2.4, sagittarius: 2.1, aquarius: 1.8 } },
       { id: 48, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Juggling Projects',
-        text: 'I enjoy having several projects going at once and jumping between them whenever inspiration hits.',
+        text: 'I enjoy having several projects going at once and switching whenever inspiration hits.',
         agreeZodiac: { gemini: 2.5, aquarius: 2.1, sagittarius: 1.9, leo: 1.6 },
         disagreeZodiac: { taurus: 2.3, scorpio: 2.0, capricorn: 2.0 } },
       { id: 49, axis: 'JP', pole: 'J', weight: 1.0, facet: 'Reliable Commitments',
-        text: 'Last-minute changes to agreed plans frustrate me because I have already mentally prepared for them.',
+        text: 'Last-minute changes to plans frustrate me because I have already prepared for them.',
         agreeZodiac: { taurus: 2.4, virgo: 2.1, capricorn: 2.0, cancer: 1.8 },
         disagreeZodiac: { gemini: 2.2, sagittarius: 2.2, aries: 1.9 } },
       { id: 50, axis: 'JP', pole: 'P', weight: 1.0, facet: 'Flexible Rules',
-        text: 'I treat most rules and deadlines as flexible guidelines rather than unbreakable walls.',
+        text: 'I treat most rules and deadlines as flexible guidelines, not fixed walls.',
         agreeZodiac: { aquarius: 2.4, sagittarius: 2.3, pisces: 2.0, aries: 1.8 },
         disagreeZodiac: { capricorn: 2.5, virgo: 2.3, taurus: 2.0 } }
     ];
@@ -1574,14 +1574,13 @@
       const total = QUESTIONS.length;
       const num = state.currentIndex + 1;
       const pct = Math.round((num / total) * 100);
-      const formattedNum = String(num).padStart(2, '0');
 
-      document.getElementById('quiz-counter').textContent = `${formattedNum} / ${total}`;
-      document.getElementById('quiz-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-pct').textContent = `${pct}% complete`;
       document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
 
       const bar = document.getElementById('quiz-progressbar');
-      bar.setAttribute('aria-valuenow', String(num));
+      bar.setAttribute('aria-valuenow', String(pct));
+      bar.setAttribute('aria-valuetext', `${pct}% complete`);
 
       const axisLabels = {
         EI: 'Social Energy',
@@ -1590,7 +1589,7 @@
         JP: 'How You Plan'
       };
       document.getElementById('quiz-axis-tag').textContent = axisLabels[q.axis];
-      document.getElementById('question-facet').textContent = `Item ${formattedNum} — ${q.facet}`;
+      document.getElementById('question-facet').textContent = q.facet;
       document.getElementById('question-text').textContent = q.text;
 
       updateOptionStates(state.answers[state.currentIndex]);
