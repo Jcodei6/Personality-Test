@@ -4,11 +4,21 @@ AetherType - 50-Question Bank
 Reference copy of the statements used by the assessment.
 The app reads from script.js; this file is for contributors, review, and translation.
 
+Item design is informed by open psychometric practice (public-domain IPIP
+Big Five markers and the Open Extended Jungian Type Scales); the wording is
+original to AetherType.
+
 Answer scale
 ------------
-1 = Agree
-2 = Mild / Not Sure
-3 = Disagree
+2  = Strongly Agree
+1  = Agree
+0  = Neutral / Not Sure
+-1 = Disagree
+-2 = Strongly Disagree
+
+Questions are administered in an interleaved order: the four axes rotate,
+and within each axis the positive and negative poles alternate. This order is
+generated automatically in script.js and does not change the stored answers.
 
 Axis key
 --------

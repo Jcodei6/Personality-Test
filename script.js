@@ -30,18 +30,18 @@
     // 2. CUSTOM MINIMALIST 16x16 SVG ZODIAC GLYPHS
     // -------------------------------------------------------------------------
     const ZODIAC_SVGS = {
-      aries: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M8 14V8C8 5 6.5 2.5 4.4 2.5C2.9 2.5 2 3.6 2.3 4.9M8 8C8 5 9.5 2.5 11.6 2.5C13.1 2.5 14 3.6 13.7 4.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-      taurus: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="10" r="3.8" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 2.5C3.5 4.8 5.4 6.2 8 6.2C10.6 6.2 12.5 4.8 12.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-      gemini: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 2.5C6.2 3.6 9.8 3.6 13 2.5M3 13.5C6.2 12.4 9.8 12.4 13 13.5M6 3.3V12.7M10 3.3V12.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-      cancer: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="6" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 4C8 2.5 12 4 13.5 7M11.5 12C8 13.5 4 12 2.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-      leo: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 9.5C6 6 7.5 2.5 10.2 2.5C12.2 2.5 13 4.2 12 6.8L10.8 10C10.2 11.8 11 13.5 13 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-      virgo: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 4.5V11.5M2.5 6C2.5 4.5 4.5 4.5 4.5 6V11.5M4.5 6C4.5 4.5 6.8 4.5 6.8 6V11.5M6.8 6C6.8 4.5 9.2 4.5 9.2 6V11.5C9.2 13 10.8 13.8 12.5 12.5M9.2 7.5C11.2 6.2 13.5 7.5 12.2 10.2L9.5 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
-      libra: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 12.5H13.5M2.5 9.5H5.5C5.2 8.9 5 8.2 5 7.5C5 5.8 6.3 4.5 8 4.5C9.7 4.5 11 5.8 11 7.5C11 8.2 10.8 8.9 10.5 9.5H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      scorpio: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 4.5V11.5M2.5 6C2.5 4.5 5 4.5 5 6V11.5M5 6C5 4.5 7.5 4.5 7.5 6V11.5C7.5 13 9 13.5 10.5 12.5L13.5 10M11.5 9.8H13.7V12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      sagittarius: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M8.5 3H13V7.5M4.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      capricorn: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2.5 5.5L5 3V11.5M5 6.5C5 4.8 7.5 4.8 7.5 6.5V12.5C7.5 14 9.5 14.5 11 13.5C12.8 12.3 13.5 10 12 8.8C10.6 7.7 8.8 8.8 9.2 10.5C9.5 12 11.5 12.5 13.5 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      aquarius: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2 6L4.5 4L7 6L9.5 4L12 6L14 4.5M2 11L4.5 9L7 11L9.5 9L12 11L14 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      pisces: '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M4 2.5C6.2 5.5 6.2 10.5 4 13.5M12 2.5C9.8 5.5 9.8 10.5 12 13.5M2.5 8H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+      aries: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M8 14V8C8 5 6.5 2.5 4.4 2.5C2.9 2.5 2 3.6 2.3 4.9M8 8C8 5 9.5 2.5 11.6 2.5C13.1 2.5 14 3.6 13.7 4.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      taurus: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="10" r="3.8" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 2.5C3.5 4.8 5.4 6.2 8 6.2C10.6 6.2 12.5 4.8 12.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      gemini: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M3 2.5C6.2 3.6 9.8 3.6 13 2.5M3 13.5C6.2 12.4 9.8 12.4 13 13.5M6 3.3V12.7M10 3.3V12.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      cancer: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="6" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 4C8 2.5 12 4 13.5 7M11.5 12C8 13.5 4 12 2.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      leo: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><circle cx="4.5" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 9.5C6 6 7.5 2.5 10.2 2.5C12.2 2.5 13 4.2 12 6.8L10.8 10C10.2 11.8 11 13.5 13 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      virgo: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M2.5 4.5V11.5M2.5 6C2.5 4.5 4.5 4.5 4.5 6V11.5M4.5 6C4.5 4.5 6.8 4.5 6.8 6V11.5M6.8 6C6.8 4.5 9.2 4.5 9.2 6V11.5C9.2 13 10.8 13.8 12.5 12.5M9.2 7.5C11.2 6.2 13.5 7.5 12.2 10.2L9.5 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
+      libra: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M2.5 12.5H13.5M2.5 9.5H5.5C5.2 8.9 5 8.2 5 7.5C5 5.8 6.3 4.5 8 4.5C9.7 4.5 11 5.8 11 7.5C11 8.2 10.8 8.9 10.5 9.5H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      scorpio: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M2.5 4.5V11.5M2.5 6C2.5 4.5 5 4.5 5 6V11.5M5 6C5 4.5 7.5 4.5 7.5 6V11.5C7.5 13 9 13.5 10.5 12.5L13.5 10M11.5 9.8H13.7V12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      sagittarius: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M8.5 3H13V7.5M4.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      capricorn: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M2.5 5.5L5 3V11.5M5 6.5C5 4.8 7.5 4.8 7.5 6.5V12.5C7.5 14 9.5 14.5 11 13.5C12.8 12.3 13.5 10 12 8.8C10.6 7.7 8.8 8.8 9.2 10.5C9.5 12 11.5 12.5 13.5 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      aquarius: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M2 6L4.5 4L7 6L9.5 4L12 6L14 4.5M2 11L4.5 9L7 11L9.5 9L12 11L14 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      pisces: '<svg class="w-5 h-5" viewBox="0 0 16 16" fill="none"><path d="M4 2.5C6.2 5.5 6.2 10.5 4 13.5M12 2.5C9.8 5.5 9.8 10.5 12 13.5M2.5 8H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
     };
 
     // -------------------------------------------------------------------------
@@ -112,6 +112,11 @@
 
     // -------------------------------------------------------------------------
     // 4. 50 RESEARCH-BACKED STATEMENTS + ZODIAC AFFINITY WEIGHTS
+    // Item design follows the balanced, interleaved approach used by open
+    // psychometric inventories (IPIP Big Five markers and the OEJTS), while
+    // every statement here is original to AetherType.
+    // References: https://openpsychometrics.org/tests/IPIP-BFFM/
+    //             https://openpsychometrics.org/tests/OEJTS/
     // -------------------------------------------------------------------------
     const QUESTIONS = [
       // --- AXIS 1: EXTRAVERSION (E) vs INTROVERSION (I) [13 Items] ---
@@ -324,6 +329,42 @@
     ];
 
     // -------------------------------------------------------------------------
+    // 4b. INTERLEAVED ADMINISTRATION ORDER
+    // Following IPIP/open-psychometrics guidance, items from different scales
+    // are mixed and alternate poles so response sets cannot build up in a run.
+    // The order stores indices into QUESTIONS; answers still stay aligned.
+    // -------------------------------------------------------------------------
+    const QUIZ_ORDER = (() => {
+      const axes = ['EI', 'NS', 'TF', 'JP'];
+      const positivePole = { EI: 'E', NS: 'N', TF: 'T', JP: 'J' };
+      const queues = {};
+
+      axes.forEach(axis => {
+        const positive = [];
+        const negative = [];
+        QUESTIONS.forEach((q, index) => {
+          if (q.axis !== axis) return;
+          (q.pole === positivePole[axis] ? positive : negative).push(index);
+        });
+
+        const mixed = [];
+        while (positive.length || negative.length) {
+          if (positive.length) mixed.push(positive.shift());
+          if (negative.length) mixed.push(negative.shift());
+        }
+        queues[axis] = mixed;
+      });
+
+      const order = [];
+      for (let round = 0; order.length < QUESTIONS.length; round++) {
+        axes.forEach(axis => {
+          if (queues[axis][round] !== undefined) order.push(queues[axis][round]);
+        });
+      }
+      return order;
+    })();
+
+    // -------------------------------------------------------------------------
     // 5. ALL 16 PERSONALITY PROFILES IN WARM, EVERYDAY LANGUAGE
     // -------------------------------------------------------------------------
     const MBTI_PROFILES = {
@@ -512,7 +553,7 @@
     }
 
     function renderQuestion(animate = true) {
-      const q = QUESTIONS[state.currentIndex];
+      const q = QUESTIONS[QUIZ_ORDER[state.currentIndex]];
       const total = QUESTIONS.length;
       const num = state.currentIndex + 1;
       const pct = Math.round((num / total) * 100);
@@ -534,7 +575,7 @@
       document.getElementById('question-facet').textContent = q.facet;
       document.getElementById('question-text').textContent = q.text;
 
-      updateOptionStates(state.answers[state.currentIndex]);
+      updateOptionStates(state.answers[QUIZ_ORDER[state.currentIndex]]);
 
       document.getElementById('btn-prev').disabled = state.currentIndex === 0;
 
@@ -547,11 +588,17 @@
     }
 
     function updateOptionStates(val) {
-      const map = { 1: 'opt-agree', 0: 'opt-neutral', '-1': 'opt-disagree' };
-      ['opt-agree', 'opt-neutral', 'opt-disagree'].forEach(id => {
+      const map = {
+        2: 'opt-sagree',
+        1: 'opt-agree',
+        0: 'opt-neutral',
+        '-1': 'opt-disagree',
+        '-2': 'opt-sdisagree'
+      };
+      ['opt-sagree', 'opt-agree', 'opt-neutral', 'opt-disagree', 'opt-sdisagree'].forEach(id => {
         document.getElementById(id).setAttribute('aria-pressed', 'false');
       });
-      if (val !== null && map[val]) {
+      if (val !== null && map[val] !== undefined) {
         document.getElementById(map[val]).setAttribute('aria-pressed', 'true');
       }
     }
@@ -560,7 +607,8 @@
       clearPendingAdvance();
 
       const targetIndex = state.currentIndex;
-      state.answers[targetIndex] = val;
+      const targetQuestionIndex = QUIZ_ORDER[targetIndex];
+      state.answers[targetQuestionIndex] = val;
       updateOptionStates(val);
 
       state.advanceTimer = setTimeout(() => {
@@ -596,7 +644,8 @@
         if (q.axis === 'NS') dir = (q.pole === 'N' ? preset.bias.N : -preset.bias.N);
         if (q.axis === 'TF') dir = (q.pole === 'T' ? preset.bias.T : -preset.bias.T);
         if (q.axis === 'JP') dir = (q.pole === 'J' ? preset.bias.J : -preset.bias.J);
-        return Math.random() < 0.88 ? dir : -dir;
+        const direction = Math.random() < 0.88 ? dir : -dir;
+        return direction * (Math.random() < 0.65 ? 2 : 1);
       });
 
       document.getElementById('nav-reset-btn').classList.remove('hidden');
@@ -621,15 +670,10 @@
         }
 
         if (onQuiz) {
-          if (e.key === '1') {
+          const keyAnswers = { '1': 2, '2': 1, '3': 0, '4': -1, '5': -2 };
+          if (keyAnswers[e.key] !== undefined) {
             e.preventDefault();
-            handleOptionClick(1);
-          } else if (e.key === '2') {
-            e.preventDefault();
-            handleOptionClick(0);
-          } else if (e.key === '3') {
-            e.preventDefault();
-            handleOptionClick(-1);
+            handleOptionClick(keyAnswers[e.key]);
           } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
             e.preventDefault();
             goPrevQuestion();
@@ -652,21 +696,20 @@
         zodiacMaxPossible[sign] = 0;
       });
 
-      let decisiveCount = 0;
+      let decisiveStrength = 0;
+      let totalWeight = 0;
 
       QUESTIONS.forEach((q, idx) => {
         const ans = state.answers[idx] !== null ? state.answers[idx] : 0;
-        const pts = 2 * q.weight;
+        const weighted = ans * q.weight;
 
-        if (ans === 1) {
-          raw[q.pole] += pts;
-          decisiveCount++;
-        } else if (ans === -1) {
-          raw[opp[q.pole]] += pts;
-          decisiveCount++;
-        } else {
-          raw[q.pole] += pts * 0.5;
-          raw[opp[q.pole]] += pts * 0.5;
+        totalWeight += 2 * q.weight;
+        decisiveStrength += Math.abs(weighted);
+
+        if (weighted > 0) {
+          raw[q.pole] += weighted;
+        } else if (weighted < 0) {
+          raw[opp[q.pole]] += -weighted;
         }
 
         Object.keys(ZODIAC_DATA).forEach(sign => {
@@ -675,12 +718,11 @@
           const peakForItem = Math.max(wAgree, wDisagree);
           zodiacMaxPossible[sign] += peakForItem;
 
-          if (ans === 1) {
-            zodiacScores[sign] += wAgree;
-          } else if (ans === -1) {
-            zodiacScores[sign] += wDisagree;
-          } else {
+          if (ans === 0) {
             zodiacScores[sign] += peakForItem * 0.35;
+          } else {
+            const strength = Math.abs(ans) / 2;
+            zodiacScores[sign] += (ans > 0 ? wAgree : wDisagree) * strength;
           }
         });
       });
@@ -713,7 +755,9 @@
         const ratio = zodiacMaxPossible[key] > 0
           ? zodiacScores[key] / zodiacMaxPossible[key]
           : 0;
-        const confidence = Math.min(98, Math.max(54, Math.round(50 + ratio * 52)));
+        // Neutral answers sit at a 0.35 baseline, so map that to 50% and a
+        // perfectly strong pattern to 96% instead of inflating every score.
+        const confidence = Math.min(96, Math.max(50, Math.round(50 + ((ratio - 0.35) / 0.65) * 46)));
         return {
           key,
           ...ZODIAC_DATA[key],
@@ -725,11 +769,33 @@
       const primaryZodiac = rankedZodiacs[0];
       const runnerUpZodiac = rankedZodiacs[1];
 
-      // Composite Score (0 - 100) for Class A to SSS
-      const decisivenessPct = decisiveCount / QUESTIONS.length;
-      const avgMargin = (ei.margin + ns.margin + tf.margin + jp.margin) / 4;
-      const polarizationPct = Math.min(1, avgMargin / 66);
-      const clarityPoints = Math.round((decisivenessPct * 40) + (polarizationPct * 35)); // max 75
+      // Composite Score (0 - 100) for Class A to SSS.
+      // Decisiveness rewards strong answers; consistency checks whether items
+      // within each axis actually point toward the same pole.
+      const positivePole = { EI: 'E', NS: 'N', TF: 'T', JP: 'J' };
+      const axisWinners = { EI: ei.winner, NS: ns.winner, TF: tf.winner, JP: jp.winner };
+      const axisConsistency = {
+        EI: { score: 0, max: 0 },
+        NS: { score: 0, max: 0 },
+        TF: { score: 0, max: 0 },
+        JP: { score: 0, max: 0 }
+      };
+
+      QUESTIONS.forEach((q, idx) => {
+        const ans = state.answers[idx] !== null ? state.answers[idx] : 0;
+        const itemSign = q.pole === positivePole[q.axis] ? 1 : -1;
+        const winnerSign = axisWinners[q.axis] === positivePole[q.axis] ? 1 : -1;
+        axisConsistency[q.axis].score += (ans * itemSign * winnerSign) * q.weight;
+        axisConsistency[q.axis].max += 2 * q.weight;
+      });
+
+      const consistencyPct = ['EI', 'NS', 'TF', 'JP'].reduce((total, axis) => {
+        const { score, max } = axisConsistency[axis];
+        return total + (max > 0 ? Math.max(0, Math.min(1, score / max)) : 0);
+      }, 0) / 4;
+
+      const decisivenessPct = totalWeight > 0 ? decisiveStrength / totalWeight : 0;
+      const clarityPoints = Math.round((decisivenessPct * 30) + (consistencyPct * 45)); // max 75
 
       const separationBonus = Math.min(6, Math.round((primaryZodiac.ratio - runnerUpZodiac.ratio) * 60));
       const coherencePoints = Math.min(25, Math.round(primaryZodiac.ratio * 21) + separationBonus); // max 25
@@ -740,7 +806,7 @@
         rank: 'A',
         css: 'stamp-A',
         label: 'Flexible & Balanced',
-        desc: 'You chose "Mild / Not Sure" on many items, which means you adapt easily to different situations instead of locking into one rigid habit.'
+        desc: 'Your answers were often neutral or mixed, which means you adapt easily to different situations instead of locking into one rigid habit. Use the type below as a starting point rather than a fixed label.'
       };
 
       if (compositeScore >= 95) {
@@ -961,4 +1027,210 @@
       toastTimer = setTimeout(() => {
         box.classList.add('translate-y-16', 'opacity-0');
       }, 2400);
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. DOSSIER EXPORT — DIRECT PNG / PDF DOWNLOADS (NO PRINT DIALOG)
+    // -------------------------------------------------------------------------
+    let exportBusy = false;
+
+    function setExportBusy(busy) {
+      exportBusy = busy;
+      document.querySelectorAll('[data-export-btn]').forEach(btn => {
+        btn.disabled = busy;
+        btn.setAttribute('aria-busy', busy ? 'true' : 'false');
+      });
+    }
+
+    function exportFileName(extension) {
+      const subject = (state.subjectName || 'anonymous')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'anonymous';
+      const date = new Date().toISOString().slice(0, 10);
+      return `aethertype-dossier-${subject}-${date}.${extension}`;
+    }
+
+    function buildExportStage() {
+      const sourceReport = document.getElementById('screen-report');
+      const sourceSheet = sourceReport.querySelector('.specimen-sheet');
+      const reportWidth = Math.min(820, Math.ceil(sourceSheet.getBoundingClientRect().width) || 760);
+
+      const reportClone = sourceReport.cloneNode(true);
+      reportClone.removeAttribute('id');
+      reportClone.classList.remove('view-fade');
+      reportClone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      const toolbar = reportClone.querySelector('.report-toolbar');
+      if (toolbar) toolbar.remove();
+
+      const stage = document.createElement('div');
+      stage.className = 'export-stage';
+      stage.setAttribute('aria-hidden', 'true');
+      stage.style.width = `${reportWidth + 60}px`;
+
+      const masthead = document.createElement('div');
+      masthead.className = 'export-masthead';
+      masthead.innerHTML = `
+        <div class="export-kicker">AetherType · Archival Specimen No. 50</div>
+        <div class="export-title">Personality &amp; Zodiac Dossier</div>
+        <div class="export-meta">Prepared for <strong></strong><span class="export-meta-dot" aria-hidden="true">·</span><span class="export-date"></span></div>
+      `;
+      masthead.querySelector('strong').textContent = state.subjectName || 'Anonymous';
+      masthead.querySelector('.export-date').textContent = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      const colophon = document.createElement('div');
+      colophon.className = 'export-colophon';
+      colophon.innerHTML = '<span>AetherType · Personality &amp; Zodiac Dossier</span><span>Developed by Harvy Jay (eugene)</span>';
+
+      stage.appendChild(masthead);
+      stage.appendChild(reportClone);
+      stage.appendChild(colophon);
+      document.body.appendChild(stage);
+      return stage;
+    }
+
+    async function captureReportCanvas() {
+      const stage = buildExportStage();
+      try {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (error) { /* fallback fonts are fine */ }
+        }
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        if (typeof window.html2canvas !== 'function') {
+          throw new Error('html2canvas-pro failed to load');
+        }
+
+        const scale = stage.offsetWidth < 600 ? 3 : 2;
+        const stageRect = stage.getBoundingClientRect();
+        // End-of-section positions make clean PDF page breaks. A hard pixel
+        // slice can cut a paragraph in half; these offsets avoid that.
+        const breakOffsets = Array.from(
+          stage.querySelectorAll('.export-masthead, .specimen-sheet > *, .export-colophon')
+        ).map(node => Math.ceil((node.getBoundingClientRect().bottom - stageRect.top) * scale));
+
+        const canvas = await window.html2canvas(stage, {
+          scale,
+          backgroundColor: '#F6F4EF',
+          useCORS: true,
+          logging: false,
+          imageTimeout: 15000
+        });
+        return { canvas, breakOffsets };
+      } finally {
+        stage.remove();
+      }
+    }
+
+    function canvasToBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error('Canvas could not be encoded as PNG'));
+        }, 'image/png');
+      });
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function saveReportAsPng() {
+      if (exportBusy) return;
+      setExportBusy(true);
+      showToast('Preparing dossier PNG…');
+      try {
+        const { canvas } = await captureReportCanvas();
+        const blob = await canvasToBlob(canvas);
+        downloadBlob(blob, exportFileName('png'));
+        showToast('Dossier PNG saved');
+      } catch (error) {
+        console.error('PNG export failed', error);
+        showToast('Could not save PNG. Please try again.');
+      } finally {
+        setExportBusy(false);
+      }
+    }
+
+    function addCanvasToPdf(canvas, pdf, breakOffsets = []) {
+      const margin = 10;
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const contentWidth = pageWidth - margin * 2;
+      const contentHeight = pageHeight - margin * 2;
+      const pageHeightPx = Math.max(1, Math.floor(canvas.width * (contentHeight / contentWidth)));
+      const safeBreaks = breakOffsets
+        .filter(value => value > 0 && value < canvas.height)
+        .sort((a, b) => a - b);
+      let offset = 0;
+
+      while (offset < canvas.height) {
+        if (offset > 0) pdf.addPage();
+        let sliceHeight = Math.min(pageHeightPx, canvas.height - offset);
+        if (offset + sliceHeight < canvas.height) {
+          const safeBreak = safeBreaks
+            .filter(value => value > offset + 1 && value <= offset + pageHeightPx)
+            .pop();
+          if (safeBreak) sliceHeight = safeBreak - offset;
+        }
+        const slice = document.createElement('canvas');
+        slice.width = canvas.width;
+        slice.height = sliceHeight;
+        const ctx = slice.getContext('2d');
+        ctx.fillStyle = '#F6F4EF';
+        ctx.fillRect(0, 0, slice.width, slice.height);
+        ctx.drawImage(canvas, 0, offset, canvas.width, sliceHeight, 0, 0, canvas.width, sliceHeight);
+        const renderHeight = sliceHeight * contentWidth / canvas.width;
+        pdf.addImage(slice.toDataURL('image/png'), 'PNG', margin, margin, contentWidth, renderHeight);
+        offset += sliceHeight;
+      }
+
+      const totalPages = pdf.getNumberOfPages();
+      for (let page = 1; page <= totalPages; page++) {
+        pdf.setPage(page);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(7.5);
+        pdf.setTextColor(107, 103, 95);
+        pdf.text(
+          `AetherType · Dossier · Page ${page} of ${totalPages}`,
+          pageWidth / 2,
+          pageHeight - 4,
+          { align: 'center' }
+        );
+      }
+    }
+
+    async function saveReportAsPdf() {
+      if (exportBusy) return;
+      setExportBusy(true);
+      showToast('Preparing dossier PDF…');
+      try {
+        const { canvas, breakOffsets } = await captureReportCanvas();
+        const JsPDF = window.jspdf && window.jspdf.jsPDF;
+        if (typeof JsPDF !== 'function') {
+          throw new Error('jsPDF failed to load');
+        }
+        const pdf = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+        addCanvasToPdf(canvas, pdf, breakOffsets);
+        pdf.save(exportFileName('pdf'));
+        showToast('Dossier PDF saved');
+      } catch (error) {
+        console.error('PDF export failed', error);
+        showToast('Could not save PDF. Please try again.');
+      } finally {
+        setExportBusy(false);
+      }
     }

@@ -14,7 +14,7 @@ Your 16-type mind, your closest zodiac match, and a rank from **A** to **SSS**.
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
 [![No build step](https://img.shields.io/badge/no_build_step-141413?style=flat-square)](#)
-[![Print ready](https://img.shields.io/badge/print-A4_%2F_Letter-B83A2D?style=flat-square)](#)
+[![Save PNG / PDF](https://img.shields.io/badge/export-PNG_%2F_PDF-B83A2D?style=flat-square)](#)
 
 <p align="center">
   <a href="https://aethertype-mu.vercel.app/">
@@ -69,8 +69,9 @@ It is part personality quiz, part editorial experiment, and part excuse to use h
 | 🏅 | **Class A–SSS rank** | A clarity score — not a measure of worth — rewards decisive, consistent answers. |
 | 🖋 | **Archival design** | Warm paper, sharp rules, serif headlines, and specimen-stamp ranks. No gradients, no glassmorphism, no generic dashboard. |
 | 🌗 | **Light / dark mode** | Warm archival paper by day, true off-black by night. |
-| ⌨️ | **Keyboard flow** | `1` / `2` / `3` to answer, `←` or `Backspace` to go back, `Enter` to begin. |
-| 🖨 | **Print / PDF** | A dedicated one-sheet dossier layout for A4 and Letter, with a stacked fallback for narrow paper. |
+| ⌨️ | **Keyboard flow** | `1`–`5` to answer, `←` or `Backspace` to go back, `Enter` to begin. |
+| 🔀 | **Interleaved item order** | Axes and poles rotate so you never answer a long run from the same trait. |
+| 📄 | **Save PNG / PDF** | Direct browser downloads of a clean, light-paper dossier. No print dialog, no screenshots. |
 | 🔒 | **Private by design** | Static site, no backend. Answers stay in memory in your browser; no tracking and no upload. |
 
 ## 🖋 How it works
@@ -86,7 +87,9 @@ Each statement maps to one pole of four axes:
 | **T / F** | How You Decide | Objective logic versus human impact |
 | **J / P** | How You Plan | Settled structure versus open-ended flexibility |
 
-Responses are **Agree**, **Mild / Not Sure**, and **Disagree**. Every item is weighted, so a strong answer moves the needle more than a tentative one.
+Responses are **Strongly Agree**, **Agree**, **Neutral / Not Sure**, **Disagree**, and **Strongly Disagree**. Every item is weighted, so a strong answer moves the needle more than a tentative one.
+
+The bank is balanced across the four axes — 13 E/I items, 13 N/S items, 12 T/F items, and 12 J/P items. Items are presented in an interleaved order: the axes rotate, and within each axis the poles alternate. This follows the administration style used by open personality inventories to reduce response sets and stop one trait from dominating a run of questions.
 
 ### 02 — The zodiac guess
 
@@ -98,8 +101,8 @@ No birth date is requested. The zodiac result is an inference from behavior, not
 
 The composite score blends three things:
 
-- **40%** decisiveness — how often you avoided the middle option,
-- **35%** trait polarization — how far you lean on each axis,
+- **30%** decisiveness — how strongly you used the full five-point scale,
+- **45%** answer consistency — whether the items on each axis point toward the same pole,
 - **25%** zodiac coherence — match strength plus separation from the runner-up.
 
 | Rank | Score | Label |
@@ -111,15 +114,36 @@ The composite score blends three things:
 | **AA** | 60–69 | Grounded & Steady |
 | **A** | 0–59 | Flexible & Balanced |
 
-A low rank is not a bad result. It means your answers were more balanced or situational — which is its own kind of information.
+A low rank is not a bad result. It means your answers were more balanced, situational, or mixed — which is its own kind of information.
 
-## 🖨 Print & PDF
+### 04 — Open psychometrics, adapted
 
-Open a completed dossier and hit **Print / Save PDF**. The print stylesheet switches to a compact editorial grid:
+The assessment borrows the *method*, not the items, from open psychometric projects:
 
-- **A4 / Letter:** the whole dossier fits on one sheet — header, summary, four axes, reasoning, and takeaways.
-- **A5 / narrow paper:** columns stack into a clean multi-page flow instead of squeezing.
-- Buttons, toasts, and animations are hidden; dark mode is forced back to ink-on-paper for readability.
+- **Balanced coverage** — each trait has a dedicated cluster of items, with heavier weights on the clearest markers.
+- **Five-point intensity** — answers capture how strongly you agree, not just which side you lean toward.
+- **Interleaved administration** — axes and poles rotate so consecutive questions do not cue a pattern.
+- **Internal consistency** — the rank checks whether your answers within each trait actually point in the same direction.
+
+These practices are informed by the public-domain IPIP Big Five markers and the Open Extended Jungian Type Scales (OEJTS) published by [OpenPsychometrics.org](https://openpsychometrics.org/). AetherType's 50 statements, zodiac affinities, and A–SSS scoring are original. This is not an official MBTI instrument, and it is not a clinical assessment.
+
+**Supporting studies**
+
+- Jorgenson, E. (2014). [Development of the Open Extended Jungian Type Scales](https://openpsychometrics.org/tests/OJTS/development/). Open-Source Psychometrics Project.
+- Goldberg, L. R. (1992). [The development of markers for the Big-Five factor structure](https://doi.org/10.1037/1040-3590.4.1.26). *Psychological Assessment, 4*(1), 26–42.
+- Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., & Gough, H. G. (2006). [The International Personality Item Pool and the future of public-domain personality measures](https://doi.org/10.1016/j.jrp.2005.08.007). *Journal of Research in Personality, 40*(1), 84–96.
+- Reference implementations: [IPIP Big-Five Factor Markers, 50-item set](https://openpsychometrics.org/tests/IPIP-BFFM/) and the [OEJTS interactive test](https://openpsychometrics.org/tests/OEJTS/).
+
+These sources describe the methods and models that informed AetherType. They do not validate this specific inventory or its zodiac and rank layers.
+
+## 📄 Save PNG & PDF
+
+Open a completed dossier and choose **Save PDF** or **Save PNG**. Both files are generated directly in the browser — no print dialog, no screenshot tool.
+
+- **PDF:** A4 pages with 10 mm margins. Page breaks land on section boundaries so paragraphs are not cut in half, and each page gets a number footer.
+- **PNG:** one high-resolution image of the full report, sized for sharing or archiving.
+- **Always light paper:** exports use the warm paper palette even if you are browsing in dark mode, so saved files stay readable.
+- **Clean capture:** the toolbar and screen-only chrome are omitted; the file opens with a dedicated masthead and colophon.
 
 ## 🚀 Run it
 
@@ -141,7 +165,7 @@ python -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-> **Internet on first load:** the page pulls Tailwind CSS and Google Fonts from CDNs. Everything else — questions, scoring, zodiac data, profiles, and report rendering — lives in the local `script.js` file.
+> **Internet on first load:** the page pulls Tailwind CSS, Google Fonts, html2canvas-pro, and jsPDF from CDNs. Everything else — questions, scoring, zodiac data, profiles, report rendering, and export logic — lives in the local files.
 
 ## 📱 Responsive
 
@@ -156,8 +180,8 @@ The same layout adapts from a 500 px phone viewport up to a wide desktop sheet. 
 ```text
 .
 ├── index.html                  # page structure and content
-├── styles.css                  # archival theme, components, and print rules
-├── script.js                   # questions, scoring, zodiac inference, report
+├── styles.css                  # archival theme, components, and export stage
+├── script.js                   # questions, interleaved order, scoring, report, exports
 ├── tailwind.config.js          # Tailwind CDN theme (fonts, dark mode)
 ├── README.md
 └── assets/
@@ -180,7 +204,7 @@ When rewording an item:
 - review the item's `agreeZodiac` / `disagreeZodiac` weights if the meaning changes,
 - update `assets/questions.txt` to match.
 
-There is no build step. Edit the files, refresh the page, and you're done.
+The on-screen order is generated automatically from the axis and pole metadata, so you do not need to reorder the `QUESTIONS` array. There is no build step. Edit the files, refresh the page, and you're done.
 
 ## 🎛 Demo mode
 
@@ -194,11 +218,11 @@ To switch it back on, remove the `hidden` attribute from `#demo-button` in `inde
 
 ## 🔒 Privacy
 
-AetherType is a static page hosted on Vercel, with no backend and no analytics. Your answers stay in memory in your browser and are cleared when you refresh. The only external requests are the Tailwind CDN and Google Fonts.
+AetherType is a static page hosted on Vercel, with no backend and no analytics. Your answers stay in memory in your browser and are cleared when you refresh. The only external requests are the Tailwind CDN, Google Fonts, and the export libraries loaded from jsDelivr. The PNG and PDF are rendered locally; nothing is uploaded.
 
 ## ⚠️ A note on accuracy
 
-The four-letter breakdown is inspired by established Jungian and Big Five trait psychology, but this is an independent, unofficial assessment — not a clinical instrument. The zodiac guess and A–SSS rank are inferred from your selected behaviors, not from birth dates, and are meant for self-reflection and fun rather than diagnosis or prediction.
+The four-letter breakdown is inspired by established Jungian and Big Five trait psychology and open psychometric practice, but this is an independent, unofficial assessment — not a clinical instrument or an official MBTI product. The zodiac guess and A–SSS rank are inferred from your selected behaviors, not from birth dates, and are meant for self-reflection and fun rather than diagnosis or prediction. See [OpenPsychometrics.org](https://openpsychometrics.org/) for the open IPIP and OEJTS projects that informed the method.
 
 <div align="center">
   <sub>Set in Newsreader, Inter, and JetBrains Mono. Built with plain HTML, CSS, and JavaScript — no framework, no build step.</sub>

@@ -23,7 +23,7 @@
   <!-- ======================================================================= -->
   <!-- RESTRAINED EDITORIAL MASTHEAD (BRAND + THEME TOGGLE ONLY)               -->
   <!-- ======================================================================= -->
-  <header class="site-header w-full hairline-b no-print">
+  <header class="site-header w-full hairline-b">
     <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
       <button
         type="button"
@@ -96,7 +96,7 @@
             A fifty-question portrait of how you think, decide, and align with the zodiac.
           </h1>
           <p class="text-[15px] ink-secondary leading-relaxed max-w-2xl">
-            Answer fifty short statements about your everyday habits and instincts. Do not enter a birthday or pick a zodiac sign—this assessment reads the patterns in your choices to find your 16-personality type, guess your closest zodiac match, and award a Class A through SSS rank.
+            Rate fifty short statements from strongly agree to strongly disagree. Do not enter a birthday or pick a zodiac sign—this assessment reads the patterns in your choices to find your 16-personality type, guess your closest zodiac match, and award a Class A through SSS rank.
           </p>
         </div>
 
@@ -165,7 +165,7 @@
           </div>
 
           <span class="text-xs font-mono ink-muted">
-            Keys: 1, 2, 3 • ← Back
+            Keys: 1–5 • ← Back
           </span>
         </div>
       </div>
@@ -209,17 +209,34 @@
           </h2>
         </div>
 
-        <!-- 3 Tactile Response Rows -->
+        <!-- 5 Tactile Response Rows -->
         <div class="space-y-2.5" role="group" aria-label="Response options">
+          <button
+            type="button"
+            id="opt-sagree"
+            aria-pressed="false"
+            onclick="handleOptionClick(2)"
+            class="response-row w-full px-4 py-3 text-left flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">1</span>
+              <div>
+                <div class="text-sm font-medium ink-primary">Strongly Agree</div>
+                <div class="text-xs ink-secondary">This describes me almost always</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs ink-accent shrink-0" aria-hidden="true">++</span>
+          </button>
+
           <button
             type="button"
             id="opt-agree"
             aria-pressed="false"
             onclick="handleOptionClick(1)"
-            class="response-row w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
+            class="response-row w-full px-4 py-3 text-left flex items-center justify-between gap-4 cursor-pointer"
           >
             <div class="flex items-center gap-3.5 min-w-0">
-              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">1</span>
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">2</span>
               <div>
                 <div class="text-sm font-medium ink-primary">Agree</div>
                 <div class="text-xs ink-secondary">This sounds like me most of the time</div>
@@ -233,13 +250,13 @@
             id="opt-neutral"
             aria-pressed="false"
             onclick="handleOptionClick(0)"
-            class="response-row w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
+            class="response-row w-full px-4 py-3 text-left flex items-center justify-between gap-4 cursor-pointer"
           >
             <div class="flex items-center gap-3.5 min-w-0">
-              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">2</span>
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">3</span>
               <div>
-                <div class="text-sm font-medium ink-primary">Mild / Not Sure</div>
-                <div class="text-xs ink-secondary">I am somewhere in the middle or it depends</div>
+                <div class="text-sm font-medium ink-primary">Neutral / Not Sure</div>
+                <div class="text-xs ink-secondary">It depends, or I am somewhere in the middle</div>
               </div>
             </div>
             <span class="font-mono text-xs ink-muted shrink-0" aria-hidden="true">~</span>
@@ -250,16 +267,33 @@
             id="opt-disagree"
             aria-pressed="false"
             onclick="handleOptionClick(-1)"
-            class="response-row w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
+            class="response-row w-full px-4 py-3 text-left flex items-center justify-between gap-4 cursor-pointer"
           >
             <div class="flex items-center gap-3.5 min-w-0">
-              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">3</span>
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">4</span>
               <div>
                 <div class="text-sm font-medium ink-primary">Disagree</div>
-                <div class="text-xs ink-secondary">This does not sound like me</div>
+                <div class="text-xs ink-secondary">This does not really sound like me</div>
               </div>
             </div>
             <span class="font-mono text-xs ink-muted shrink-0" aria-hidden="true">−</span>
+          </button>
+
+          <button
+            type="button"
+            id="opt-sdisagree"
+            aria-pressed="false"
+            onclick="handleOptionClick(-2)"
+            class="response-row w-full px-4 py-3 text-left flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="index-tag w-6 h-6 shrink-0 text-xs font-mono flex items-center justify-center">5</span>
+              <div>
+                <div class="text-sm font-medium ink-primary">Strongly Disagree</div>
+                <div class="text-xs ink-secondary">This is almost never true of me</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs ink-muted shrink-0" aria-hidden="true">−−</span>
           </button>
         </div>
 
@@ -280,29 +314,39 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SCREEN 3: PRINTED PSYCHOLOGICAL & ASTROLOGICAL DOSSIER                -->
+    <!-- SCREEN 3: FINISHED PSYCHOLOGICAL & ASTROLOGICAL DOSSIER             -->
     <!-- ===================================================================== -->
     <section id="screen-report" class="hidden view-fade w-full space-y-6" aria-label="Personality and Zodiac Dossier">
       <!-- Top Dossier Action Bar: One Primary Filled Button + Quiet Secondary Actions -->
       <div class="report-toolbar flex flex-wrap items-center justify-between gap-3">
         <div class="text-xs font-mono ink-secondary">
-          <div class="print-only font-serif text-lg ink-primary mb-1">AetherType — Personality &amp; Zodiac Dossier</div>
           Prepared for <strong id="rep-subject" class="ink-primary font-semibold">Anonymous</strong>
         </div>
         <div class="report-actions flex flex-wrap items-center gap-4">
           <button
             type="button"
-            onclick="copyReportSummary()"
+            id="btn-save-pdf"
+            data-export-btn
+            onclick="saveReportAsPdf()"
             class="btn-primary-ink px-4 py-2 text-xs font-mono font-medium cursor-pointer"
           >
-            Copy Summary
+            Save PDF
           </button>
           <button
             type="button"
-            onclick="window.print()"
+            id="btn-save-png"
+            data-export-btn
+            onclick="saveReportAsPng()"
             class="btn-ghost-rule text-xs font-mono cursor-pointer"
           >
-            Print / Save PDF
+            Save PNG
+          </button>
+          <button
+            type="button"
+            onclick="copyReportSummary()"
+            class="btn-ghost-rule text-xs font-mono cursor-pointer"
+          >
+            Copy Summary
           </button>
           <button
             type="button"
@@ -410,7 +454,7 @@
             </p>
             <div class="pt-2 space-y-1.5 text-xs font-mono ink-secondary tabular-nums">
               <div class="flex justify-between py-1 hairline-b">
-                <span>Clear, decisive answers</span>
+                <span>Clear, consistent answers</span>
                 <strong id="rep-clarity-val" class="ink-primary">64 / 75 pts</strong>
               </div>
               <div class="flex justify-between py-1">
@@ -448,14 +492,22 @@
 
       <!-- Transparent Research Note -->
       <p class="text-xs ink-muted leading-relaxed">
-        Note on accuracy: Your 4-letter personality breakdown uses established Jungian and Big Five trait psychology. Because birth dates do not scientifically determine personality, your zodiac sign and Class A–SSS rank are inferred purely from the behavioral habits you selected across these 50 statements.
+        Note on accuracy: Your 4-letter personality breakdown uses a balanced 50-item Jungian-style inventory with a five-point response scale, informed by open psychometric practice (IPIP-style Big Five markers and OEJTS-style type scales). Because birth dates do not scientifically determine personality, your zodiac sign and Class A–SSS rank are inferred purely from the behavioral habits you selected across these 50 statements.
+        <span class="block mt-2.5 text-[11px]">
+          <span class="font-mono text-[10px] tracking-wider uppercase">Supporting studies:</span>
+          <a class="source-link" href="https://openpsychometrics.org/tests/OJTS/development/" target="_blank" rel="noopener noreferrer">Jorgenson (2014), OEJTS</a>
+          <span aria-hidden="true">·</span>
+          <a class="source-link" href="https://doi.org/10.1037/1040-3590.4.1.26" target="_blank" rel="noopener noreferrer">Goldberg (1992), Big-Five markers</a>
+          <span aria-hidden="true">·</span>
+          <a class="source-link" href="https://doi.org/10.1016/j.jrp.2005.08.007" target="_blank" rel="noopener noreferrer">Goldberg et al. (2006), IPIP</a>
+        </span>
       </p>
     </section>
 
   </main>
 
   <!-- Minimal Archival Colophon Footer -->
-  <footer class="w-full hairline-t py-5 mt-10 no-print">
+  <footer class="w-full hairline-t py-5 mt-10">
     <div class="max-w-3xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-2 text-xs ink-muted">
       <span class="font-serif italic">AetherType Archival Specimen</span>
       <span class="font-mono">Developed by <strong class="ink-primary font-medium">Harvy Jay (eugene)</strong></span>
@@ -465,6 +517,8 @@
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT ENGINE: THEME + 50 ITEMS + ZODIAC INFERENCE + CLASS A-SSS    -->
   <!-- ======================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
